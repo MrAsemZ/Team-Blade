@@ -1,0 +1,38 @@
+.team__lead { max-width: 38rem; font-size: 1.15rem; color: var(--muted); }
+.section h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); max-width: 44rem; }
+
+.member { padding: 3rem 0; border-top: 1px solid var(--line); }
+.member__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.member:nth-of-type(even) .portrait { order: 2; }
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: #e2dfd2;
+}
+.portrait--empty {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: var(--muted);
+}
+
+.member h2 { font-size: 2.4rem; margin-bottom: 0.25rem; }
+.member__line { font-size: 1.2rem; color: var(--accent); margin: 0 0 1rem; }
+.member h3 { font-family: var(--font-body); font-size: 0.95rem; margin: 1.75rem 0 0.5rem; }
+.member ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.member li { margin-bottom: 0.3rem; }
+
+@media (max-width: 860px) {
+  .member__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .member:nth-of-type(even) .portrait { order: 0; }
+  .portrait { max-width: 340px; }
+}

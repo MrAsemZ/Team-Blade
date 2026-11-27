@@ -1,0 +1,38 @@
+export const team = [
+  {
+    name: "A'sem",
+    role: 'Fintech and payments',
+    photo: '/team/asem.jpg',
+    line: 'Makes sure money moves safely through your product.',
+    bio: 'A short paragraph in A\'sem\'s own voice: background, what he enjoys about payments, how he works with clients.',
+    owns: ['Payment flows and checkout', 'Invoicing and billing logic', 'Financial data accuracy'],
+    ask: ['Accepting payments online', 'Subscriptions and invoicing', 'Fintech product ideas'],
+  },
+  {
+    name: 'Abdullah',
+    role: 'System architecture',
+    photo: '/team/abdullah.jpg',
+    line: 'Designs software that still works when you grow.',
+    bio: 'A short paragraph in Abdullah\'s own voice.',
+    owns: ['Technical plan and structure', 'Technology choices', 'Scalability and performance'],
+    ask: ['How to structure a new product', 'Fixing a system that is slowing down', 'Choosing the right technology'],
+  },
+  {
+    name: 'Omar',
+    role: 'Security',
+    photo: '/team/omar.jpg',
+    line: 'Thinks like an attacker so your customers never meet one.',
+    bio: 'A short paragraph in Omar\'s own voice.',
+    owns: ['Secure design and code review', 'Protecting customer data', 'Security checks before launch'],
+    ask: ['Is my software safe?', 'Protecting user accounts and data', 'Security for payments'],
+  },
+  {
+    name: 'Ahmad',
+    role: 'Quality assurance',
+    photo: '/team/ahmad.jpg',
+    line: 'Breaks things before your users can.',
+    bio: 'A short paragraph in Ahmad\'s own voice.',
+    owns: ['Test planning', 'Finding bugs before launch', 'Release checks'],
+    ask: ['Why bugs keep reaching customers', 'Setting up a testing process', 'Making releases safer'],
+  },
+]
