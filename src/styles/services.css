@@ -11,7 +11,7 @@
 .service h2 { font-size: 2rem; margin: 0.25rem 0 0.75rem; }
 .service__text { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
 .service h3 { font-family: var(--font-body); font-size: 0.95rem; margin: 0 0 0.5rem; }
-.service ul { margin: 0 0 1.5rem; padding-left: 1.2rem; color: var(--muted); }
+.service ul { margin: 0 0 1.5rem; padding-inline-start: 1.2rem; color: var(--muted); }
 .service li { margin-bottom: 0.3rem; }
 .service p { color: var(--muted); }
 

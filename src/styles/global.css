@@ -54,7 +54,18 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   transition: background 0.2s;
 }
-.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent); color: var(--bg); }
 .btn-primary:hover { background: var(--accent-dark); }
 .btn-outline { border-color: var(--text); }
-.btn-outline:hover { background: var(--text); color: #fff; }
+.btn-outline:hover { background: var(--text); color: var(--bg); }
+:root { --tint: #f1efe7; --placeholder: #e2dfd2; color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10151c; --surface: #19212c; --text: #edf1f7;
+  --muted: #b3bdca; --line: #394554; --accent: #98b9ff;
+  --accent-dark: #b6ceff; --tint: #18212b; --placeholder: #293544;
+}
+:root[data-theme="dark"] .form__error { color: #ffaba2; }
+:lang(ar) { letter-spacing: normal; }
+html[lang="ar"] { --font-heading: Tahoma, sans-serif; --font-body: Tahoma, sans-serif; }
+html[lang="ar"] :is(h1,h2,h3) { line-height: 1.45; }

@@ -1,3 +1,4 @@
+import { usePreferences } from '../preferences'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { projects } from '../data/projects'
@@ -9,6 +10,7 @@ const types = ['All', ...new Set(projects.map((p) => p.type))] // unique project
 
 // Work: filterable list of projects, each card opens its case study
 export default function Work() {
+  const { t } = usePreferences()
    usePageTitle('Work')  
   const [active, setActive] = useState('All')
   const shown = active === 'All' ? projects : projects.filter((p) => p.type === active)
@@ -16,21 +18,18 @@ export default function Work() {
   return (
     <main className="section">
       <div className="container">
-        <p className="eyebrow">Work</p>
-        <h1>Things we have built.</h1>
-        <p className="work__lead">
-          Each project starts with a real problem. Open one to see how we
-          approached it and what changed.
-        </p>
+        <p className="eyebrow">{t("Work")}</p>
+        <h1>{t("Things we have built.")}</h1>
+        <p className="work__lead">{t("Each project starts with a real problem. Open one to see how we approached it and what changed.")} </p>
 
         <div className="filters">
-          {types.map((t) => (
+          {types.map((item) => (
             <button
-              key={t}
-              className={t === active ? 'filters__btn is-active' : 'filters__btn'}
-              onClick={() => setActive(t)}
+              key={item}
+              className={item === active ? 'filters__btn is-active' : 'filters__btn'}
+              onClick={() => setActive(item)}
             >
-              {t}
+              {t(item)}
             </button>
           ))}
         </div>
@@ -40,11 +39,11 @@ export default function Work() {
             <Link key={p.slug} to={`/work/${p.slug}`} className="work-card">
               <Shot src={p.image} alt={p.title} />
               <div>
-                <span className="work-card__meta">{p.type} · {p.kind}</span>
-                <h3>{p.title}</h3>
-                <p><strong>The problem:</strong> {p.problem}</p>
-                <p><strong>The result:</strong> {p.result}</p>
-                <span className="link-arrow">Read the case study →</span>
+                <span className="work-card__meta">{t(p.type)} · {t(p.kind)}</span>
+                <h3>{t(p.title)}</h3>
+                <p><strong>{t("The problem:")}</strong> {t(p.problem)}</p>
+                <p><strong>{t("The result:")}</strong> {t(p.result)}</p>
+                <span className="link-arrow">{t("Read the case study →")}</span>
               </div>
             </Link>
           ))}
