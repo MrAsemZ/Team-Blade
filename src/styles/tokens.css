@@ -1,0 +1,329 @@
+/* ==========================================================================
+   BLADE — Design Tokens
+   Single source of truth for color, type, space, motion, shadows.
+   All other stylesheets import this first.
+   ========================================================================== */
+
+:root {
+  /* -------------------------------------------------------------------------
+     COLOR PRIMITIVES
+     ------------------------------------------------------------------------- */
+  /* Navy scale — trust, depth, enterprise */
+  --color-navy-50:  #f0f4fa;
+  --color-navy-100: #dce6f1;
+  --color-navy-200: #b9cde3;
+  --color-navy-300: #8aa8d0;
+  --color-navy-400: #5c83bc;
+  --color-navy-500: #3a63a3;
+  --color-navy-600: #284d82;
+  --color-navy-700: #1d3a63;
+  --color-navy-800: #142947;
+  --color-navy-900: #0b1d3a;  /* PRIMARY BRAND */
+  --color-navy-950: #061022;
+
+  /* Teal scale — precision, technical, success */
+  --color-teal-50:  #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+
+  /* Amber scale — warning, attention, payments */
+  --color-amber-50:  #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+
+  /* Emerald scale — success, QA, security */
+  --color-emerald-50:  #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+
+  /* Rose scale — error, critical */
+  --color-rose-50:  #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+
+  /* Neutral scale — UI chrome */
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #fafaf9;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e7e5e4;
+  --color-neutral-300: #d6d3d1;
+  --color-neutral-400: #a8a29e;
+  --color-neutral-500: #78716c;
+  --color-neutral-600: #57534e;
+  --color-neutral-700: #44403c;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1c1917;
+  --color-neutral-950: #0c0a09;
+
+  /* -------------------------------------------------------------------------
+     SEMANTIC COLOR ALIASES
+     Use these in components — never primitives directly.
+     ------------------------------------------------------------------------- */
+  /* Brand */
+  --color-brand:         var(--color-navy-900);
+  --color-brand-hover:   var(--color-navy-700);
+  --color-brand-light:   var(--color-navy-100);
+  --color-brand-lighter: var(--color-navy-50);
+
+  /* Accent (CTAs, links, highlights) */
+  --color-accent:         var(--color-teal-500);
+  --color-accent-hover:   var(--color-teal-600);
+  --color-accent-light:   var(--color-teal-50);
+  --color-accent-lighter: var(--color-teal-100);
+
+  /* Surfaces */
+  --color-surface:     var(--color-neutral-0);      /* Cards, modals */
+  --color-surface-2:   var(--color-neutral-50);     /* Alternating sections */
+  --color-surface-3:   var(--color-neutral-100);    /* Subtle backgrounds */
+  --color-surface-brand: var(--color-navy-900);     /* Dark panels */
+
+  /* Text */
+  --color-text:           var(--color-neutral-900);
+  --color-text-muted:     var(--color-neutral-500);
+  --color-text-subtle:    var(--color-neutral-400);
+  --color-text-inverse:   var(--color-neutral-0);
+  --color-text-brand:     var(--color-navy-700);
+  --color-text-accent:    var(--color-teal-600);
+
+  /* Borders */
+  --color-border:       var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-border-focus: var(--color-teal-500);
+
+  /* Status */
+  --color-success: var(--color-emerald-600);
+  --color-success-bg: var(--color-emerald-50);
+  --color-warning: var(--color-amber-600);
+  --color-warning-bg: var(--color-amber-50);
+  --color-error:   var(--color-rose-600);
+  --color-error-bg: var(--color-rose-50);
+
+  /* -------------------------------------------------------------------------
+     TYPOGRAPHY
+     Fluid clamp() scale — no media queries needed for size.
+     ------------------------------------------------------------------------- */
+  --font-sans:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif:   'Fraunces', Georgia, serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid type scale */
+  --text-2xs: clamp(0.625rem, 0.6rem + 0.125vw, 0.6875rem);   /* 10-11px */
+  --text-xs:  clamp(0.75rem,  0.7rem + 0.25vw,  0.875rem);    /* 12-14px */
+  --text-sm:  clamp(0.875rem, 0.825rem + 0.25vw, 1rem);       /* 14-16px */
+  --text-base: clamp(1rem,    0.95rem + 0.25vw,  1.125rem);   /* 16-18px */
+  --text-lg:  clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);    /* 18-20px */
+  --text-xl:  clamp(1.375rem, 1.25rem + 0.625vw, 1.75rem);    /* 22-28px */
+  --text-2xl: clamp(1.75rem,  1.5rem + 1.25vw,  2.5rem);      /* 28-40px */
+  --text-3xl: clamp(2.5rem,   2rem + 2.5vw,     4rem);        /* 40-64px */
+  --text-4xl: clamp(3.5rem,   2.5rem + 5vw,      6rem);       /* 56-96px */
+
+  /* Line heights */
+  --leading-tight:   1.1;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* Font weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* -------------------------------------------------------------------------
+     SPACING
+     4px base unit. Use these tokens — no raw px/rem in components.
+     ------------------------------------------------------------------------- */
+  --space-0:   0;
+  --space-1:   0.25rem;  /* 4px */
+  --space-2:   0.5rem;   /* 8px */
+  --space-3:   0.75rem;  /* 12px */
+  --space-4:   1rem;     /* 16px */
+  --space-5:   1.25rem;  /* 20px */
+  --space-6:   1.5rem;   /* 24px */
+  --space-8:   2rem;     /* 32px */
+  --space-10:  2.5rem;   /* 40px */
+  --space-12:  3rem;     /* 48px */
+  --space-16:  4rem;     /* 64px */
+  --space-20:  5rem;     /* 80px */
+  --space-24:  6rem;     /* 96px */
+  --space-32:  8rem;     /* 128px */
+
+  /* Container */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1120px;  /* Primary content width */
+  --container-2xl: 1280px;
+
+  /* -------------------------------------------------------------------------
+     RADIUS
+     ------------------------------------------------------------------------- */
+  --radius-none: 0;
+  --radius-sm:   0.25rem;  /* 4px */
+  --radius-md:   0.5rem;   /* 8px */
+  --radius-lg:   0.75rem;  /* 12px */
+  --radius-xl:   1rem;     /* 16px */
+  --radius-2xl:  1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* -------------------------------------------------------------------------
+     SHADOWS
+     Layered depth system.
+     ------------------------------------------------------------------------- */
+  --shadow-xs:  0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+
+  /* Brand shadows */
+  --shadow-brand: 0 10px 30px -10px rgb(11 29 58 / 0.3);
+  --shadow-accent: 0 10px 30px -10px rgb(20 184 166 / 0.3);
+
+  /* -------------------------------------------------------------------------
+     MOTION
+     Subtle, premium, respects prefers-reduced-motion.
+     ------------------------------------------------------------------------- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);      /* Standard exit */
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);      /* Standard enter */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);       /* Standard */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* Playful, rare */
+
+  --duration-instant: 75ms;
+  --duration-fast:    150ms;
+  --duration-base:    250ms;
+  --duration-slow:    350ms;
+  --duration-slower:  500ms;
+
+  /* -------------------------------------------------------------------------
+     Z-INDEX
+     ------------------------------------------------------------------------- */
+  --z-dropdown:   100;
+  --z-sticky:     200;
+  --z-fixed:      300;
+  --z-modal-back: 400;
+  --z-modal:      500;
+  --z-popover:    600;
+  --z-toast:      700;
+  --z-tooltip:    800;
+
+  /* -------------------------------------------------------------------------
+     BLADE MARK (CSS-only geometry)
+     4 edges → 1 blade. Used as decorative element.
+     ------------------------------------------------------------------------- */
+  --blade-size: 48px;
+  --blade-edge-size: 12px;
+}
+
+/* ==========================================================================
+   DARK MODE — Semantic swap, not just inversion.
+   Applied via [data-theme="dark"] on <html> (JS-controlled).
+   Reduced contrast, desaturated accents, preserved hierarchy.
+   ========================================================================== */
+[data-theme="dark"] {
+  /* Surfaces */
+  --color-surface:     var(--color-neutral-950);
+  --color-surface-2:   var(--color-neutral-900);
+  --color-surface-3:   var(--color-neutral-800);
+  --color-surface-brand: var(--color-neutral-100);
+
+  /* Text */
+  --color-text:           var(--color-neutral-50);
+  --color-text-muted:     var(--color-neutral-400);
+  --color-text-subtle:    var(--color-neutral-500);
+  --color-text-inverse:   var(--color-neutral-950);
+  --color-text-brand:     var(--color-navy-200);
+  --color-text-accent:    var(--color-teal-400);
+
+  /* Borders */
+  --color-border:        var(--color-neutral-800);
+  --color-border-strong: var(--color-neutral-700);
+  --color-border-focus:  var(--color-teal-400);
+
+  /* Status backgrounds */
+  --color-success-bg: var(--color-emerald-900);
+  --color-warning-bg: var(--color-amber-900);
+  --color-error-bg:   var(--color-rose-900);
+
+  /* Brand shadows */
+  --shadow-brand:  0 10px 30px -10px rgb(0 0 0 / 0.5);
+  --shadow-accent: 0 10px 30px -10px rgb(20 184 166 / 0.2);
+
+  /* Standard shadows deepen */
+  --shadow-xs:  0 1px 2px 0 rgb(0 0 0 / 0.1);
+  --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.2), 0 4px 6px -4px rgb(0 0 0 / 0.2);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+}
+
+/* Ensure light mode is explicit when [data-theme="light"] */
+[data-theme="light"] {
+  --color-surface:     var(--color-neutral-0);
+  --color-surface-2:   var(--color-neutral-50);
+  --color-surface-3:   var(--color-neutral-100);
+  --color-surface-brand: var(--color-navy-900);
+
+  --color-text:           var(--color-neutral-900);
+  --color-text-muted:     var(--color-neutral-500);
+  --color-text-subtle:    var(--color-neutral-400);
+  --color-text-inverse:   var(--color-neutral-0);
+  --color-text-brand:     var(--color-navy-700);
+  --color-text-accent:    var(--color-teal-600);
+
+  --color-border:        var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-border-focus:  var(--color-teal-500);
+
+  --color-success-bg: var(--color-emerald-50);
+  --color-warning-bg: var(--color-amber-50);
+  --color-error-bg:   var(--color-rose-50);
+
+  --shadow-brand:  0 10px 30px -10px rgb(11 29 58 / 0.3);
+  --shadow-accent: 0 10px 30px -10px rgb(20 184 166 / 0.3);
+
+  --shadow-xs:  0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-sm:  0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast:    0ms;
+    --duration-base:    0ms;
+    --duration-slow:    0ms;
+    --duration-slower:  0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

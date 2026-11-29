@@ -1,22 +1,20 @@
 import { useState } from 'react'
 import { site } from '../data/site'
-import '../styles/contact.css'
 import { usePageTitle } from '../hooks/usePageTitle'
+import '../styles/contact.css'
 
 const projectTypes = ['Web application', 'Payments or fintech', 'Security review', 'Testing and QA', 'AI feature', 'Not sure yet']
 const budgets = ['Under $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+', 'Not sure yet']
 const timelines = ['As soon as possible', '1–3 months', '3–6 months', 'Flexible']
 
-// Contact: project inquiry form (sent to email via Web3Forms) + meeting booking
 export default function Contact() {
-   usePageTitle('Contact')  
-  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  usePageTitle('Contact')
+  const [status, setStatus] = useState('idle')
 
-  // WEB3FORMS-POST: sends the form fields to Web3Forms, which forwards them to the team's email
   async function handleSubmit(e) {
     e.preventDefault()
     const data = Object.fromEntries(new FormData(e.target))
-    if (data.botcheck) return setStatus('sent') // hidden spam trap: only bots fill it
+    if (data.botcheck) return setStatus('sent')
 
     setStatus('sending')
     try {
@@ -43,7 +41,8 @@ export default function Contact() {
         <div className="container contact__thanks">
           <p className="eyebrow">Message sent</p>
           <h1>Thank you. We will be in touch soon.</h1>
-          <p>We read every inquiry personally and reply within two business days.</p>
+          <p>We read every inquiry personally and reply within four business hours.</p>
+          <a href="/" className="btn btn-primary mt-6">Back to home</a>
         </div>
       </main>
     )
@@ -52,76 +51,138 @@ export default function Contact() {
   return (
     <main className="section">
       <div className="container">
-        <p className="eyebrow">Contact</p>
-        <h1>Let us talk about your project.</h1>
-        <p className="contact__lead">
-          Send us the details, or book a call if you prefer to talk it through.
-        </p>
+        <div className="section__header">
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h1>Let us talk about your project.</h1>
+            <p className="contact__lead">
+              Send us the details, or book a call if you prefer to talk it through.
+            </p>
+          </div>
+        </div>
 
         <div className="contact__grid">
-          <form onSubmit={handleSubmit} className="form">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="form" noValidate>
             <h2>Send us your project idea</h2>
 
-            <label>Your name
-              <input name="name" required />
-            </label>
-            <label>Email
-              <input name="email" type="email" required />
-            </label>
-            <label>Company
-              <input name="company" />
-            </label>
-            <label>What do you need?
-              <select name="project_type" defaultValue="">
-                <option value="" disabled>Choose one</option>
-                {projectTypes.map((t) => <option key={t}>{t}</option>)}
-              </select>
-            </label>
             <div className="form__row">
-              <label>Budget
-                <select name="budget" defaultValue="">
+              <label htmlFor="name">
+                <span>Your name</span>
+                <input id="name" name="name" type="text" required autoComplete="name" />
+              </label>
+              <label htmlFor="email">
+                <span>Email</span>
+                <input id="email" name="email" type="email" required autoComplete="email" />
+              </label>
+            </div>
+
+            <label htmlFor="company">
+              <span>Company (optional)</span>
+              <input id="company" name="company" type="text" autoComplete="organization" />
+            </label>
+
+            <div className="form__row">
+              <label htmlFor="project_type">
+                <span>What do you need?</span>
+                <select id="project_type" name="project_type" required>
+                  <option value="" disabled>Choose one</option>
+                  {projectTypes.map((t) => <option key={t}>{t}</option>)}
+                </select>
+              </label>
+            </div>
+
+            <div className="form__row">
+              <label htmlFor="budget">
+                <span>Budget range</span>
+                <select id="budget" name="budget">
                   <option value="" disabled>Choose one</option>
                   {budgets.map((b) => <option key={b}>{b}</option>)}
                 </select>
               </label>
-              <label>Timeline
-                <select name="timeline" defaultValue="">
+              <label htmlFor="timeline">
+                <span>Timeline</span>
+                <select id="timeline" name="timeline">
                   <option value="" disabled>Choose one</option>
                   {timelines.map((t) => <option key={t}>{t}</option>)}
                 </select>
               </label>
             </div>
-            <label>Tell us about your idea
-              <textarea name="message" rows="5" required />
+
+            <label htmlFor="message">
+              <span>Tell us about your idea</span>
+              <textarea id="message" name="message" rows="5" required placeholder="What problem are you solving? What have you tried? Any constraints?" />
             </label>
+
             <label className="form__check">
-              <input type="checkbox" name="nda_first" />
-              I would like to sign an NDA before sharing details
+              <input type="checkbox" name="nda_first" id="nda_first" />
+              <span>I would like to sign an NDA before sharing details</span>
             </label>
 
             <input type="checkbox" name="botcheck" className="form__trap" tabIndex="-1" autoComplete="off" />
 
-            <button className="btn btn-primary" disabled={status === 'sending'}>
+            <button type="submit" className="btn btn-primary btn-lg" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending...' : 'Send project details'}
             </button>
+
             {status === 'error' && (
               <p className="form__error">
-                Something went wrong. Please email us directly at {site.email}.
+                Something went wrong. Please email us directly at <a href={`mailto:${site.email}`}>{site.email}</a>.
               </p>
             )}
           </form>
 
+          {/* Meeting Booking */}
           <aside className="meeting">
-            <h2>Prefer to talk first?</h2>
-            <p>Book a call with the team. No preparation needed.</p>
-            <ul>
-              <li><strong>Consultation (30 min)</strong> Tell us about your idea and get honest feedback.</li>
-              <li><strong>Planning session (60 min)</strong> Go through scope, technology and timeline together.</li>
-            </ul>
-            <a href={site.bookingLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              Book a meeting
-            </a>
-            <p className="meeting__note">Times shown in your own timezone.</p>
+            <div className="meeting__card">
+              <h2>Prefer to talk first?</h2>
+              <p>Book a call with the team. No preparation needed.</p>
+
+              <ul className="meeting__options">
+                <li>
+                  <strong>Consultation (30 min)</strong>
+                  <span>Tell us about your idea and get honest feedback.</span>
+                </li>
+                <li>
+                  <strong>Planning session (60 min)</strong>
+                  <span>Go through scope, technology and timeline together.</span>
+                </li>
+              </ul>
+
+              <a href={site.bookingLink} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-lg meeting__btn">
+                Book a meeting
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+
+              <p className="meeting__note">Times shown in your own timezone.</p>
+
+              {/* Trust badges */}
+              <div className="meeting__trust">
+                <div className="trust-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                  <span>4h response SLA</span>
+                </div>
+                <div className="trust-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span>NDA ready</span>
+                </div>
+                <div className="trust-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                  <span>Timezone aligned</span>
+                </div>
+              </div>
+            </div>
           </aside>
         </div>
       </div>
