@@ -9,7 +9,7 @@
   background: var(--surface);
   cursor: pointer;
 }
-.filters__btn.is-active { background: var(--text); color: #fff; border-color: var(--text); }
+.filters__btn.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
 .work__list { display: grid; gap: 3.5rem; }
 .work-card {
@@ -28,7 +28,7 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius);
-  background: #e2dfd2;
+  background: var(--placeholder);
 }
 .shot--empty { display: grid; place-items: center; color: var(--muted); }
 

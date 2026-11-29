@@ -31,7 +31,7 @@
 .hero__team ul { list-style: none; margin: 0; padding: 0; }
 .hero__team li { padding: 1rem 0; border-top: 1px solid var(--line); }
 .hero__team li:first-child { border-top: 0; padding-top: 0; }
-.hero__team li span { margin-left: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.hero__team li span { margin-inline-start: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 .hero__team li p { margin: 0.25rem 0 0; color: var(--muted); }
 .hero__more { font-weight: 500; color: var(--accent); }
 
@@ -41,7 +41,7 @@
 }
 
 .section { padding: 5rem 0; }
-.section--tint { background: #f1efe7; }
+.section--tint { background: var(--tint); }
 .section h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); max-width: 36rem; }
 
 .link-arrow { font-weight: 500; color: var(--accent); }
@@ -66,7 +66,7 @@
   gap: 0 4rem;
   margin-top: 2.5rem;
 }
-.promises article { padding: 1.75rem 0; border-top: 1px solid #d8d5c8; }
+.promises article { padding: 1.75rem 0; border-top: 1px solid var(--line); }
 .promises h3 { font-size: 1.4rem; }
 .promises p { margin: 0 0 0.75rem; color: var(--muted); }
 .promises span { font-size: 0.9rem; font-weight: 500; color: var(--accent); }
@@ -102,7 +102,7 @@
   aspect-ratio: 16 / 10;
   display: grid;
   place-items: center;
-  background: #e2dfd2;
+  background: var(--placeholder);
   border-radius: var(--radius);
   color: var(--muted);
 }
@@ -132,4 +132,19 @@
     justify-content: center;
     padding-block: clamp(4rem, 12vh, 9rem);
   }
+}
+.home-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0; }
+.home-choices button {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 2rem; padding: .6rem 1rem;
+  min-height: 44px; cursor: pointer;
+}
+.home-choices button[aria-pressed="true"] { color: var(--bg); background: var(--accent); }
+.home-result, .home-preview { background: var(--tint); border-radius: var(--radius); padding: 1.5rem; }
+.home-result { max-width: 46rem; margin-bottom: 1rem; }
+.preview-person { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.home-preview .link-arrow { display: inline-block; margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .phase-answer { animation: phase-in .2s ease-out; }
+  @keyframes phase-in { from { opacity: .4; transform: translateY(3px); } }
 }

@@ -1,3 +1,4 @@
+import { usePreferences } from '../preferences'
 import { useState } from 'react'
 import { site } from '../data/site'
 import '../styles/contact.css'
@@ -9,6 +10,7 @@ const timelines = ['As soon as possible', '1–3 months', '3–6 months', 'Flexi
 
 // Contact: project inquiry form (sent to email via Web3Forms) + meeting booking
 export default function Contact() {
+  const { t } = usePreferences()
    usePageTitle('Contact')  
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
 
@@ -41,9 +43,9 @@ export default function Contact() {
     return (
       <main className="section">
         <div className="container contact__thanks">
-          <p className="eyebrow">Message sent</p>
-          <h1>Thank you. We will be in touch soon.</h1>
-          <p>We read every inquiry personally and reply within two business days.</p>
+          <p className="eyebrow">{t("Message sent")}</p>
+          <h1>{t("Thank you. We will be in touch soon.")}</h1>
+          <p>{t("We read every inquiry personally and reply within two business days.")}</p>
         </div>
       </main>
     )
@@ -52,76 +54,62 @@ export default function Contact() {
   return (
     <main className="section">
       <div className="container">
-        <p className="eyebrow">Contact</p>
-        <h1>Let us talk about your project.</h1>
-        <p className="contact__lead">
-          Send us the details, or book a call if you prefer to talk it through.
-        </p>
+        <p className="eyebrow">{t("Contact")}</p>
+        <h1>{t("Let us talk about your project.")}</h1>
+        <p className="contact__lead">{t("Send us the details, or book a call if you prefer to talk it through.")} </p>
 
         <div className="contact__grid">
           <form onSubmit={handleSubmit} className="form">
-            <h2>Send us your project idea</h2>
+            <h2>{t("Send us your project idea")}</h2>
 
-            <label>Your name
-              <input name="name" required />
+            <label>{t("Your name")} <input name="name" required />
             </label>
-            <label>Email
-              <input name="email" type="email" required />
+            <label>{t("Email")} <input name="email" type="email" required />
             </label>
-            <label>Company
-              <input name="company" />
+            <label>{t("Company")} <input name="company" />
             </label>
-            <label>What do you need?
-              <select name="project_type" defaultValue="">
-                <option value="" disabled>Choose one</option>
-                {projectTypes.map((t) => <option key={t}>{t}</option>)}
+            <label>{t("What do you need?")} <select name="project_type" defaultValue="">
+                <option value="" disabled>{t("Choose one")}</option>
+                {projectTypes.map((item) => <option key={item} value={item}>{t(item)}</option>)}
               </select>
             </label>
             <div className="form__row">
-              <label>Budget
-                <select name="budget" defaultValue="">
-                  <option value="" disabled>Choose one</option>
-                  {budgets.map((b) => <option key={b}>{b}</option>)}
+              <label>{t("Budget")} <select name="budget" defaultValue="">
+                  <option value="" disabled>{t("Choose one")}</option>
+                  {budgets.map((b) => <option key={b} value={b}>{t(b)}</option>)}
                 </select>
               </label>
-              <label>Timeline
-                <select name="timeline" defaultValue="">
-                  <option value="" disabled>Choose one</option>
-                  {timelines.map((t) => <option key={t}>{t}</option>)}
+              <label>{t("Timeline")} <select name="timeline" defaultValue="">
+                  <option value="" disabled>{t("Choose one")}</option>
+                  {timelines.map((item) => <option key={item} value={item}>{t(item)}</option>)}
                 </select>
               </label>
             </div>
-            <label>Tell us about your idea
-              <textarea name="message" rows="5" required />
+            <label>{t("Tell us about your idea")} <textarea name="message" rows="5" required />
             </label>
             <label className="form__check">
-              <input type="checkbox" name="nda_first" />
-              I would like to sign an NDA before sharing details
-            </label>
+              <input type="checkbox" name="nda_first" />{t("I would like to sign an NDA before sharing details")} </label>
 
-            <input type="checkbox" name="botcheck" className="form__trap" tabIndex="-1" autoComplete="off" />
+            <input type="checkbox" name="botcheck" hidden autoComplete="off" />
 
             <button className="btn btn-primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending...' : 'Send project details'}
+              {t(status === 'sending' ? 'Sending...' : 'Send project details')}
             </button>
             {status === 'error' && (
-              <p className="form__error">
-                Something went wrong. Please email us directly at {site.email}.
+              <p className="form__error">{t("Something went wrong. Please email us directly at")} {site.email}.
               </p>
             )}
           </form>
 
           <aside className="meeting">
-            <h2>Prefer to talk first?</h2>
-            <p>Book a call with the team. No preparation needed.</p>
+            <h2>{t("Prefer to talk first?")}</h2>
+            <p>{t("Book a call with the team. No preparation needed.")}</p>
             <ul>
-              <li><strong>Consultation (30 min)</strong> Tell us about your idea and get honest feedback.</li>
-              <li><strong>Planning session (60 min)</strong> Go through scope, technology and timeline together.</li>
+              <li><strong>{t("Consultation (30 min)")}</strong> {t("Tell us about your idea and get honest feedback.")}</li>
+              <li><strong>{t("Planning session (60 min)")}</strong> {t("Go through scope, technology and timeline together.")}</li>
             </ul>
-            <a href={site.bookingLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              Book a meeting
-            </a>
-            <p className="meeting__note">Times shown in your own timezone.</p>
+            <a href={site.bookingLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline">{t("Book a meeting")} </a>
+            <p className="meeting__note">{t("Times shown in your own timezone.")}</p>
           </aside>
         </div>
       </div>

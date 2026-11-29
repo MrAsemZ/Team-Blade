@@ -8,10 +8,11 @@
 .navbar__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: .75rem;
   height: 72px;
 }
 .navbar__logo {
+  margin-inline-end: auto;
   font-family: var(--font-heading);
   font-size: 1.6rem;
   font-weight: 600;
@@ -39,7 +40,7 @@
 .footer__links { display: flex; gap: 1.5rem; flex-wrap: wrap; color: var(--muted); }
 .footer__note { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .navbar__toggle {
     display: block;
     background: none;
@@ -63,4 +64,23 @@
     border-bottom: 1px solid var(--line);
   }
   .navbar__menu.is-open { display: flex; }
+}
+.navbar__preferences { display: flex; gap: .4rem; }
+.navbar__preferences button, .navbar__toggle {
+  background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  border-radius: var(--radius); font: inherit; padding: .4rem .65rem; cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .navbar__preferences button, .navbar__toggle { font-size: .85rem; padding-inline: .45rem; }
+}
+
+.navbar__preferences button {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; background: transparent; border-color: transparent;
+}
+.navbar__preferences button:hover { background: var(--tint); color: var(--accent); }
+.navbar__preferences svg {
+  width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }

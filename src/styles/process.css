@@ -12,7 +12,7 @@
 .timeline__tabs button {
   width: 100%;
   font: inherit;
-  text-align: left;
+  text-align: start;
   padding: 0.9rem 1rem;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -20,8 +20,8 @@
   cursor: pointer;
 }
 .timeline__tabs button span { color: var(--accent); font-weight: 500; margin-right: 0.3rem; }
-.timeline__tabs button.is-active { background: var(--text); color: #fff; border-color: var(--text); }
-.timeline__tabs button.is-active span { color: #fff; }
+.timeline__tabs button.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.timeline__tabs button.is-active span { color: var(--bg); }
 
 .timeline__panel {
   margin-top: 1.25rem;
@@ -41,7 +41,7 @@
 .models h3 { font-size: 1.4rem; }
 .models__best { font-weight: 500; }
 .models p, .models li { color: var(--muted); }
-.models ul { padding-left: 1.2rem; }
+.models ul { padding-inline-start: 1.2rem; }
 
 .faq { max-width: 46rem; }
 .faq details { border-top: 1px solid var(--line); padding: 1.1rem 0; }
