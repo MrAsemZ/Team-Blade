@@ -1,0 +1,237 @@
+/* ==========================================================================
+   BLADE — Case Study Page Styles
+   Rich article layout with metrics, team, tech stack
+   ========================================================================== */
+
+@import './tokens.css';
+
+/* -------------------------------------------------------------------------
+   CASE HERO
+   ------------------------------------------------------------------------- */
+.section--case-hero {
+  padding: var(--space-20) 0 var(--space-12);
+}
+
+.case__back { margin-bottom: var(--space-4); display: inline-block; }
+
+.case__eyebrow { margin-bottom: var(--space-3); }
+
+.case__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: var(--space-6) 0 var(--space-8);
+  padding: var(--space-5);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 100px;
+}
+
+.metric__value {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-brand);
+  line-height: var(--leading-tight);
+}
+
+.metric__label {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.case__hero-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-3);
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-xl);
+  margin-top: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+
+/* -------------------------------------------------------------------------
+   CASE BODY
+   ------------------------------------------------------------------------- */
+.section--case-body { padding: var(--space-16) 0 var(--space-20); }
+
+.case__grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.case__content h2 {
+  margin: var(--space-10) 0 var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.case__content h2:first-of-type { margin-top: 0; }
+
+.case__content p {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.case__results {
+  margin: 0 0 var(--space-6);
+  padding-left: var(--space-5);
+}
+.case__results li {
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+  line-height: var(--leading-relaxed);
+}
+
+/* Tech Details */
+.case__tech {
+  margin-top: var(--space-10);
+  padding: var(--space-6);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.case__tech summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  transition: color var(--duration-fast);
+}
+.case__tech summary::-webkit-details-marker { display: none; }
+.case__tech summary::after {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: var(--space-2);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") center / 16px no-repeat;
+  transition: transform var(--duration-fast);
+}
+.case__tech[open] summary::after { transform: rotate(180deg); }
+.case__tech summary:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+.case__tech ul {
+  margin: var(--space-4) 0 0;
+  padding-left: var(--space-5);
+  color: var(--color-text);
+}
+.case__tech li { margin-bottom: var(--space-2); }
+
+/* -------------------------------------------------------------------------
+   CASE SIDEBAR
+   ------------------------------------------------------------------------- */
+.case__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: sticky;
+  top: 100px;
+}
+
+.case__team h3,
+.case__tech-stack h3 {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-4);
+}
+
+.case__team ul,
+.case__tech-stack ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.case__team-member {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--duration-fast);
+}
+.case__team-member:hover { border-color: var(--color-accent); }
+
+.case__team-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-brand);
+  flex-shrink: 0;
+}
+
+.case__team-member strong { display: block; font-size: var(--text-sm); color: var(--color-text); }
+.case__team-member span { display: block; font-size: var(--text-2xs); color: var(--color-text-muted); }
+
+.case__tech-stack li {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast);
+}
+.case__tech-stack li:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* -------------------------------------------------------------------------
+   CASE NOT FOUND
+   ------------------------------------------------------------------------- */
+.case__not-found { text-align: center; padding: var(--space-16) 0; }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE
+   ------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .case__grid { grid-template-columns: 1fr; }
+  .case__sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .case__team,
+  .case__tech-stack { flex: 1 1 280px; }
+}
+
+@media (max-width: 768px) {
+  .case__metrics { gap: var(--space-4); }
+  .metric { min-width: 80px; }
+  .metric__value { font-size: var(--text-xl); }
+  .case__sidebar { flex-direction: column; }
+}

@@ -1,7 +1,31 @@
-.work__lead { max-width: 36rem; font-size: 1.15rem; color: var(--muted); }
+/* ==========================================================================
+   BLADE — Work Page Styles
+   Filterable project grid with rich cards
+   ========================================================================== */
 
-.filters { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 2rem 0 3rem; }
+@import './tokens.css';
+
+/* -------------------------------------------------------------------------
+   WORK LEAD
+   ------------------------------------------------------------------------- */
+.work__lead {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+/* -------------------------------------------------------------------------
+   FILTERS
+   ------------------------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
 .filters__btn {
+<<<<<<< HEAD
   font: inherit;
   padding: 0.45rem 1rem;
   border: 1px solid var(--line);
@@ -16,37 +40,195 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 2.5rem;
+=======
+  display: inline-flex;
+>>>>>>> d98b4f5 (test)
   align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
-.work-card:nth-child(even) .shot { order: 2; }
-.work-card h3 { font-size: 1.7rem; margin: 0.3rem 0 0.8rem; }
-.work-card p { color: var(--muted); }
-.work-card__meta { font-size: 0.85rem; font-weight: 500; color: var(--accent); }
 
-.shot {
-  width: 100%;
+.filters__btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.filters__btn.is-active {
+  color: var(--color-text-inverse);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.filters__btn.is-active .filters__count {
+  background: var(--color-text-inverse);
+  color: var(--color-brand);
+}
+
+.filters__btn:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.filters__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 var(--space-2);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  background: var(--color-surface-3);
+  border-radius: var(--radius-full);
+  transition: all var(--duration-fast);
+}
+
+/* -------------------------------------------------------------------------
+   WORK GRID
+   ------------------------------------------------------------------------- */
+.work__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: var(--space-6);
+}
+
+.work__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-16);
+  color: var(--color-text-muted);
+}
+
+/* -------------------------------------------------------------------------
+   WORK CARD
+   ------------------------------------------------------------------------- */
+.work-card { border-radius: var(--radius-xl); overflow: hidden; }
+
+.work-card__link {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  text-decoration: none;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.work-card__link:hover {
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-accent);
+}
+
+.work-card__image {
+  position: relative;
   aspect-ratio: 16 / 10;
+<<<<<<< HEAD
   object-fit: cover;
   border-radius: var(--radius);
   background: var(--placeholder);
+=======
+  background: var(--color-surface-3);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-4);
+>>>>>>> d98b4f5 (test)
 }
-.shot--empty { display: grid; place-items: center; color: var(--muted); }
 
-.case { max-width: 52rem; }
-.case__eyebrow { margin-top: 2rem; }
-.case .shot { margin: 1.5rem 0 2.5rem; }
-.case__body h2 { font-size: 1.5rem; margin-top: 2rem; }
-.case__body p, .case__body li { color: var(--muted); font-size: 1.05rem; }
-.case__body details {
-  margin-top: 2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 0.9rem 1.1rem;
+.work-card__type {
+  align-self: flex-start;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
+  background: rgba(0, 0, 0, 0.6);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+  width: fit-content;
 }
-.case__body summary { cursor: pointer; font-weight: 500; }
 
-@media (max-width: 860px) {
-  .work-card { grid-template-columns: 1fr; gap: 1.25rem; }
-  .work-card:nth-child(even) .shot { order: 0; }
+.work-card__kind {
+  align-self: flex-end;
+  font-size: var(--text-2xs);
+  color: var(--color-text-inverse);
+  background: rgba(0, 0, 0, 0.5);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
+  width: fit-content;
+}
+
+.work-card__content {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card__content h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xl);
+  transition: color var(--duration-fast);
+}
+
+.work-card__link:hover .work-card__content h3 {
+  color: var(--color-accent);
+}
+
+.work-card__problem,
+.work-card__result {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.work-card__result { margin-bottom: var(--space-4); }
+
+.work-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.work-card__team {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+/* -------------------------------------------------------------------------
+   RESPONSIVE
+   ------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .work__list { grid-template-columns: 1fr; }
+  .filters__btn { flex: 1 1 calc(50% - var(--space-3)); justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .filters__btn { flex: 1 1 100%; }
 }
