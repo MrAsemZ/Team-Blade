@@ -11,7 +11,7 @@
 .work__lead {
   max-width: 48ch;
   color: var(--color-text-muted);
-  margin-bottom: var(--space-8);
+  margin-bottom: 0;
 }
 
 /* -------------------------------------------------------------------------
@@ -203,9 +203,5 @@
    ------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   .work__list { grid-template-columns: 1fr; }
-  .filters__btn { flex: 1 1 calc(50% - var(--space-3)); justify-content: center; }
-}
-
-@media (max-width: 480px) {
-  .filters__btn { flex: 1 1 100%; }
+  .filters__btn { flex: 0 1 auto; justify-content: center; }
 }

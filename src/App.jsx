@@ -7,6 +7,7 @@ import Team from './pages/Team'
 import Process from './pages/Process'
 import Contact from './pages/Contact'
 import CaseStudy from './pages/CaseStudy'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/team" element={<Team />} />
         <Route path="/process" element={<Process />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

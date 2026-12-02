@@ -85,6 +85,7 @@
   height: 20px;
   flex-shrink: 0;
 }
+.navbar__theme-toggle--mobile { display: none; }
 
 .navbar__logo {
   font-family: var(--font-serif);
@@ -247,7 +248,7 @@
 
 .footer__inner {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template-columns: 2fr 1fr;
   gap: var(--space-8);
   margin-bottom: var(--space-12);
 }

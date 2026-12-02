@@ -4,49 +4,37 @@ import { team } from '../data/team'
 import { usePageTitle } from '../hooks/usePageTitle'
 import '../styles/casestudy.css'
 
-const base = import.meta.env.BASE_URL
-
 export default function CaseStudy() {
   const { slug } = useParams()
   const p = projects.find((item) => item.slug === slug)
+  usePageTitle(p?.title || 'Project not found')
 
   if (!p) {
     return (
-      <main className="section">
+      <main id="main" className="section">
         <div className="container case__not-found">
           <h1>Project not found</h1>
-          <Link to="/work" className="link-arrow">← Back to all work</Link>
+          <Link to="/work" className="link-arrow"><span className="action-icon" aria-hidden="true">←</span> Back to all work</Link>
         </div>
       </main>
     )
   }
 
-  usePageTitle(p.title)
-
   // Find team members for this project
   const projectTeam = p.team.map((name) => team.find((m) => m.name === name)).filter(Boolean)
 
   return (
-    <main>
+    <main id="main">
       {/* Hero */}
       <section className="section section--case-hero" aria-labelledby="case-title">
         <div className="container">
-          <Link to="/work" className="link-arrow case__back">← All work</Link>
+          <Link to="/work" className="link-arrow case__back"><span className="action-icon" aria-hidden="true">←</span> All work</Link>
           <p className="eyebrow case__eyebrow">{p.type} · {p.kind}</p>
           <h1 id="case-title">{p.title}</h1>
 
-          {p.metrics && (
-            <div className="case__metrics" aria-label="Key metrics">
-              {Object.entries(p.metrics).map(([key, value]) => (
-                <div key={key} className="metric">
-                  <span className="metric__value">{value}</span>
-                  <span className="metric__label">{key.replace(/_/g, ' ')}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="case__hero-image" style={{ backgroundImage: `url(${base}${p.image})` }} aria-hidden="true" />
+          <ol className="case-flow" aria-label="Example workflow">
+            {p.workflow.map(step => <li key={step}>{step}</li>)}
+          </ol>
         </div>
       </section>
 
@@ -58,30 +46,13 @@ export default function CaseStudy() {
               <h2 id="case-body-heading">The problem</h2>
               <p>{p.problem}</p>
 
-              <h2>Our approach</h2>
-              <p>{p.approach}</p>
-
-              <h2>What we built</h2>
-              <p>{p.solution}</p>
-
-              <h2>Results</h2>
-              <ul className="case__results">
-                {p.results.map((r) => <li key={r}>{r}</li>)}
-              </ul>
-
-              {p.tech && (
-                <details className="case__tech">
-                  <summary>For technical teams</summary>
-                  <ul>
-                    {p.tech.map((t) => <li key={t}>{t}</li>)}
-                  </ul>
-                </details>
-              )}
+              <h2>How it could work</h2>
+              <p>{p.result}</p>
             </div>
 
             <aside className="case__sidebar">
               <div className="case__team">
-                <h3>Team</h3>
+                <h3>Who to talk to</h3>
                 <ul>
                   {projectTeam.map((m) => (
                     <li key={m.name} className="case__team-member">
@@ -89,8 +60,8 @@ export default function CaseStudy() {
                         {m.initials || m.name.charAt(0)}
                       </div>
                       <div>
-                        <strong>{m.name}</strong>
-                        <span>{m.role.split('—')[0].trim()}</span>
+                        <Link to="/team">{m.name}</Link>
+                        <span>{m.role}</span>
                       </div>
                     </li>
                   ))}
@@ -98,7 +69,7 @@ export default function CaseStudy() {
               </div>
 
               <div className="case__tech-stack">
-                <h3>Tech stack</h3>
+                <h3>Possible technologies</h3>
                 <ul>
                   {p.tech?.map((t) => <li key={t}>{t}</li>)}
                 </ul>
@@ -112,8 +83,8 @@ export default function CaseStudy() {
       <section className="cta" aria-labelledby="cta-heading">
         <div className="container">
           <h2 id="cta-heading">Have a similar problem?</h2>
-          <p>We apply the same rigor to every project. Tell us what you are working on.</p>
-          <Link to="/contact" className="btn btn-primary btn-lg">Start a project</Link>
+          <p>Tell us how your team handles this today and what you’d like to make easier.</p>
+          <Link to="/contact" className="btn btn-primary btn-lg">Discuss a similar project</Link>
         </div>
       </section>
     </main>

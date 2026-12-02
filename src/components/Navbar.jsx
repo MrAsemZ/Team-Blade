@@ -3,8 +3,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { site } from '../data/site'
 
 const links = [
-  { to: '/services', label: 'Services' },
   { to: '/work', label: 'Work' },
+  { to: '/services', label: 'Services' },
   { to: '/team', label: 'Team' },
   { to: '/process', label: 'Process' },
 ]
@@ -66,7 +66,7 @@ const MoonIcon = () => (
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [theme, setTheme] = useState('light')
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light')
   const close = () => setOpen(false)
 
   // Initialize theme from localStorage
@@ -74,10 +74,11 @@ export default function Navbar() {
     try {
       const saved = localStorage.getItem('blade-theme')
       if (saved) {
-        setTheme(saved)
-        document.documentElement.setAttribute('data-theme', saved)
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved)
+        }
       }
-    } catch (e) {
+    } catch {
       // localStorage unavailable, stay with default light
     }
   }, [])
@@ -100,14 +101,14 @@ export default function Navbar() {
       const metaDark = document.getElementById('theme-color-dark')
       if (metaLight && metaDark) {
         if (newTheme === 'dark') {
-          metaLight.removeAttribute('media')
+          metaLight.setAttribute('media', 'not all')
           metaDark.setAttribute('media', 'all')
         } else {
           metaLight.setAttribute('media', 'all')
-          metaDark.removeAttribute('media')
+          metaDark.setAttribute('media', 'not all')
         }
       }
-    } catch (e) {
+    } catch {
       // localStorage unavailable
     }
   }
@@ -123,14 +124,7 @@ export default function Navbar() {
           </Link>
 
           <div className="navbar__actions">
-            <button
-              className="navbar__theme-toggle"
-              onClick={toggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-pressed={theme === 'dark'}
-            >
-              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-            </button>
+
 
             <button
               className="navbar__toggle"
@@ -155,16 +149,16 @@ export default function Navbar() {
               </NavLink>
             ))}
             <Link to="/contact" className="btn btn-primary navbar__cta" onClick={close}>
-              Start a project
+              Discuss a project
             </Link>
             <button
-              className="navbar__theme-toggle navbar__theme-toggle--mobile"
+              className="navbar__theme-toggle appearance-switch"
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               aria-pressed={theme === 'dark'}
             >
               {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-              <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
+              <span className="appearance-switch__label">{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
             </button>
           </nav>
         </div>

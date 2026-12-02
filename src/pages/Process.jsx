@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { steps } from '../data/steps'
 import { models } from '../data/models'
@@ -9,14 +9,8 @@ import '../styles/process.css'
 export default function Process() {
   usePageTitle('Process')
   const [active, setActive] = useState(0)
-  const [reducedMotion] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-
-  const step = steps[active]
-
   return (
-    <main>
+    <main id="main">
       {/* Timeline */}
       <section className="section section--timeline" aria-labelledby="process-heading">
         <div className="container">
@@ -32,32 +26,16 @@ export default function Process() {
           </div>
 
           <div className="timeline">
-            {/* Progress line */}
-            <div className="timeline__progress" aria-hidden="true">
-              <div className="timeline__progress-fill" style={{ width: `${((active) / (steps.length - 1)) * 100}%` }} />
-            </div>
-
-            {/* Tabs */}
-            <div className="timeline__tabs" role="tablist" aria-label="Project phases">
-              {steps.map((s, i) => (
-                <button
-                  key={s.title}
-                  role="tab"
-                  aria-selected={i === active}
-                  aria-controls={`panel-${i}`}
-                  id={`tab-${i}`}
-                  className={`timeline__tab ${i === active ? 'is-active' : ''}`}
-                  onClick={() => setActive(i)}
-                  style={{ transition: reducedMotion ? 'none' : 'all var(--duration-base) var(--ease-out)' }}
-                >
-                  <span className="timeline__tab-number">{i + 1}</span>
-                  <span className="timeline__tab-label">{s.title}</span>
+            {steps.map((step, i) => (
+              <Fragment key={step.title}>
+                <button className={`timeline__tab ${i === active ? 'is-active' : ''}`}
+                  style={{ gridRow: i + 1 }} id={`phase-${i}`}
+                  aria-controls={`phase-detail-${i}`} aria-expanded={i === active}
+                  onClick={() => setActive(i)}>
+                  <span className="timeline__tab-number">{i + 1}</span>{step.title}
                 </button>
-              ))}
-            </div>
-
-            {/* Panel */}
-            <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`} className="timeline__panel">
+                <div className="timeline__panel" role="region" hidden={i !== active}
+                  id={`phase-detail-${i}`} aria-labelledby={`phase-${i}`}>
               <h2>{step.title}</h2>
               <p className="timeline__text">{step.text}</p>
 
@@ -75,7 +53,9 @@ export default function Process() {
                   <p>{step.get}</p>
                 </div>
               </div>
-            </div>
+                </div>
+              </Fragment>
+            ))}
           </div>
         </div>
       </section>
@@ -94,7 +74,7 @@ export default function Process() {
                 <ul>
                   {m.points.map((p) => <li key={p}>{p}</li>)}
                 </ul>
-                <Link to="/contact" className="model-card__link link-arrow">Start this way →</Link>
+                <Link to="/contact" className="model-card__link link-arrow">Ask about this option <span className="action-icon" aria-hidden="true">→</span></Link>
               </article>
             ))}
           </div>
@@ -122,9 +102,9 @@ export default function Process() {
       {/* CTA */}
       <section className="cta" aria-labelledby="cta-heading">
         <div className="container">
-          <h2 id="cta-heading">Ready to start?</h2>
+          <h2 id="cta-heading">Have a project in mind?</h2>
           <p>Tell us what you need and we will suggest the best way to work together.</p>
-          <Link to="/contact" className="btn btn-primary btn-lg">Start a project</Link>
+          <Link to="/contact" className="btn btn-primary btn-lg">Talk to the team</Link>
         </div>
       </section>
     </main>

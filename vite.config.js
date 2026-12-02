@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/Team-Blade/', // GitHub Pages repo name (case-sensitive)
+  base: process.env.GITHUB_PAGES_BASE || '/',
   plugins: [react()],
   build: {
     // Optimize for GitHub Pages static hosting

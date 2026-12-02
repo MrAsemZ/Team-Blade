@@ -8,11 +8,11 @@ export const services = [
     items: [
       {
         title: 'Restaurant management system',
-        text: 'Orders, tables, menu, kitchen screen, and reports — all in one system your staff can actually use.',
+        text: 'Your staff can take orders, update tables, and send changes to the kitchen from one place.',
         outcomes: [
           'Unified order flow from front-of-house to kitchen',
           'Real-time table status and waitlist management',
-          'Menu updates propagate instantly to all screens',
+          'Update a menu item once and see the change on every screen',
           'Daily/weekly sales reports with zero manual work',
         ],
         technical: [
@@ -23,8 +23,8 @@ export const services = [
         ],
       },
       {
-        title: 'CRM',
-        text: 'Contacts, deals, follow-ups, and simple reports — built around how your team actually sells.',
+        title: 'Sales and customer tracking (CRM)',
+        text: 'See who your team last spoke to, which deals are open, and who needs a follow-up.',
         outcomes: [
           'Contact & company records with full interaction history',
           'Deal pipelines with custom stages and probability',
@@ -39,7 +39,7 @@ export const services = [
         ],
       },
       {
-        title: 'ERP modules',
+        title: 'Inventory, invoicing, and staff tools',
         text: 'Inventory, invoicing, purchasing, and staff — built in phases so you only pay for what you need now.',
         outcomes: [
           'Stock levels, reorder points, and multi-location tracking',
@@ -75,7 +75,7 @@ export const services = [
         text: 'Replace spreadsheets and scripts with tools your non-technical team can operate safely.',
         outcomes: [
           'Role-based access — support sees only what they need',
-          'Audit log on every mutation',
+          'A record of who changed what and when',
           'Bulk actions with preview and undo',
           'CSV/Excel import with validation and error reporting',
         ],
@@ -93,8 +93,8 @@ export const services = [
     category: 'Websites',
     items: [
       {
-        title: 'Front-end & UI design',
-        text: 'Design systems, component libraries, and pixel-perfect implementation — accessible and performant by default.',
+        title: 'Website and app design',
+        text: 'Give customers familiar layouts and controls as they move between screens, including when they use a keyboard.',
         outcomes: [
           'Design tokens (color, type, spacing) in code',
           'Storybook-documented component library',
@@ -110,7 +110,7 @@ export const services = [
       },
       {
         title: 'Landing pages',
-        text: 'High-converting pages for campaigns, launches, and lead gen — fast, tracked, and easy to iterate.',
+        text: 'Give visitors one clear place to sign up, ask a question, or buy when you launch a campaign.',
         outcomes: [
           'Sub-100ms TTFB on global CDN',
           'A/B test ready with feature flags',
@@ -164,7 +164,7 @@ export const services = [
     items: [
       {
         title: 'Payments & fintech integration',
-        text: 'Processor-agnostic payment layer with ledger, reconciliation, and compliance baked in.',
+        text: 'Connect your payment providers and match incoming payments to your records.',
         outcomes: [
           'Multi-processor routing (Stripe, Adyen, Braintree, bank rails)',
           'Double-entry ledger with audit trail',
@@ -180,7 +180,7 @@ export const services = [
       },
       {
         title: 'Security review',
-        text: 'Threat modeling, code review, and penetration testing — not a scanner, a human-led program.',
+        text: 'We review your code, test how your software handles risks, and explain which fixes matter first.',
         outcomes: [
           'STRIDE threat model per service boundary',
           'Authenticated penetration test (not just SAST)',
@@ -196,7 +196,7 @@ export const services = [
       },
       {
         title: 'Testing & quality assurance',
-        text: 'Contract tests, property-based tests, chaos experiments — confidence you can measure.',
+        text: 'We check that important tasks still work after a change, including when another service goes offline.',
         outcomes: [
           'Consumer-driven contract tests (Pact) for every API',
           'Property-based tests for business-critical logic',

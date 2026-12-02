@@ -5,7 +5,6 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import '../styles/work.css'
 
 const types = ['All', ...new Set(projects.map((p) => p.type))]
-const base = import.meta.env.BASE_URL
 
 export default function Work() {
   usePageTitle('Work')
@@ -17,15 +16,14 @@ export default function Work() {
   )
 
   return (
-    <main className="section">
+    <main id="main" className="section">
       <div className="container">
         <div className="section__header">
           <div>
             <p className="eyebrow">Work</p>
-            <h1>Things we have built.</h1>
+            <h1>Software project examples.</h1>
             <p className="work__lead">
-              Each project starts with a real problem. Open one to see how we
-              approached it and what changed.
+              Explore example workflows and meet the engineers who can help.
             </p>
           </div>
         </div>
@@ -50,18 +48,19 @@ export default function Work() {
           {shown.map((p) => (
             <article key={p.slug} className="work-card">
               <Link to={`/work/${p.slug}`} className="work-card__link">
-                <div className="work-card__image" style={{ backgroundImage: `url(${base}${p.image})` }} aria-hidden="true">
+                <div className={`work-card__image project-visual project-visual--${p.slug}`} aria-hidden="true">
+                  <span className="project-visual__label">{p.visualLabel}</span>
                   <span className="work-card__type">{p.type}</span>
                   <span className="work-card__kind">{p.kind}</span>
                 </div>
                 <div className="work-card__content">
                   <h3>{p.title}</h3>
                   <p className="work-card__problem"><strong>The problem:</strong> {p.problem}</p>
-                  <p className="work-card__result"><strong>The result:</strong> {p.result}</p>
+                  <p className="work-card__result"><strong>Approach:</strong> {p.result}</p>
                   <div className="work-card__meta">
-                    <span className="link-arrow">Read case study →</span>
+                    <span className="link-arrow">Explore workflow <span className="action-icon" aria-hidden="true">→</span></span>
                     <span className="work-card__team">
-                      {p.team.slice(0, 2).map((name) => name.charAt(0)).join('')}
+                      {p.team.slice(0, 2).join(', ')}
                       {p.team.length > 2 && ` +${p.team.length - 2}`}
                     </span>
                   </div>
