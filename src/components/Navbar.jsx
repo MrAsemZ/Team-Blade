@@ -1,15 +1,10 @@
-<<<<<<< HEAD
-import { usePreferences } from '../preferences'
-import { useState } from 'react'
-=======
 import { useState, useEffect } from 'react'
->>>>>>> d98b4f5 (test)
 import { Link, NavLink } from 'react-router-dom'
 import { site } from '../data/site'
 
 const links = [
-  { to: '/services', label: 'Services' },
   { to: '/work', label: 'Work' },
+  { to: '/services', label: 'Services' },
   { to: '/team', label: 'Team' },
   { to: '/process', label: 'Process' },
 ]
@@ -69,17 +64,9 @@ const MoonIcon = () => (
 
 // Navbar component
 export default function Navbar() {
-  const { t, language, setLanguage, theme, setTheme } = usePreferences()
   const [open, setOpen] = useState(false)
-<<<<<<< HEAD
-  const languageLabel = language === 'en' ? 'التبديل إلى العربية' : 'Switch to English'
-  const themeLabel = language === 'ar'
-    ? (theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الليلي')
-    : (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
-=======
   const [scrolled, setScrolled] = useState(false)
-  const [theme, setTheme] = useState('light')
->>>>>>> d98b4f5 (test)
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light')
   const close = () => setOpen(false)
 
   // Initialize theme from localStorage
@@ -87,10 +74,11 @@ export default function Navbar() {
     try {
       const saved = localStorage.getItem('blade-theme')
       if (saved) {
-        setTheme(saved)
-        document.documentElement.setAttribute('data-theme', saved)
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved)
+        }
       }
-    } catch (e) {
+    } catch {
       // localStorage unavailable, stay with default light
     }
   }, [])
@@ -113,56 +101,19 @@ export default function Navbar() {
       const metaDark = document.getElementById('theme-color-dark')
       if (metaLight && metaDark) {
         if (newTheme === 'dark') {
-          metaLight.removeAttribute('media')
+          metaLight.setAttribute('media', 'not all')
           metaDark.setAttribute('media', 'all')
         } else {
           metaLight.setAttribute('media', 'all')
-          metaDark.removeAttribute('media')
+          metaDark.setAttribute('media', 'not all')
         }
       }
-    } catch (e) {
+    } catch {
       // localStorage unavailable
     }
   }
 
   return (
-<<<<<<< HEAD
-    <header className="navbar">
-      <div className="container navbar__inner">
-        <Link to="/" className="navbar__logo" onClick={close}>{site.name}</Link>
-
-        <button
-          className="navbar__toggle"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-        >
-          {t(open ? 'Close' : 'Menu')}
-        </button>
-
-        <nav className={`navbar__menu ${open ? 'is-open' : ''}`}>
-          {links.map(({ to, label }) => (
-            <NavLink key={to} to={to} onClick={close}>{t(label)}</NavLink>
-          ))}
-          <Link to="/contact" className="btn btn-primary" onClick={close}>{t("Start a project")} </Link>
-        </nav>
-        <div className="navbar__preferences">
-          <button type="button" lang={language === 'en' ? 'ar' : 'en'} title={languageLabel}
-            aria-label={languageLabel} onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}>
-            <span dir="ltr">{language === 'en' ? 'AR' : 'EN'}</span>
-          </button>
-          <button type="button" title={themeLabel} aria-label={themeLabel}
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {theme === 'dark' ? <>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-              </> : <path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />}
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-=======
     <>
       <a href="#main" className="skip-link">Skip to main content</a>
       <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
@@ -173,14 +124,7 @@ export default function Navbar() {
           </Link>
 
           <div className="navbar__actions">
-            <button
-              className="navbar__theme-toggle"
-              onClick={toggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-pressed={theme === 'dark'}
-            >
-              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-            </button>
+
 
             <button
               className="navbar__toggle"
@@ -205,21 +149,20 @@ export default function Navbar() {
               </NavLink>
             ))}
             <Link to="/contact" className="btn btn-primary navbar__cta" onClick={close}>
-              Start a project
+              Discuss a project
             </Link>
             <button
-              className="navbar__theme-toggle navbar__theme-toggle--mobile"
+              className="navbar__theme-toggle appearance-switch"
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               aria-pressed={theme === 'dark'}
             >
               {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-              <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
+              <span className="appearance-switch__label">{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
             </button>
           </nav>
         </div>
       </header>
     </>
->>>>>>> d98b4f5 (test)
   )
 }

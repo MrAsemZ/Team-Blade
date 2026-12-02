@@ -1,16 +1,22 @@
-# React + Vite
+# Blade website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React and Vite site for the Blade team. It uses hash routes so GitHub Pages can open every page without server-side rewrites.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+```
 
-## React Compiler
+## GitHub Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Push this project to a GitHub repository on `main` or `master`. In **Settings → Pages**, choose **GitHub Actions** as the build source. The deployment workflow builds `dist` and sets Vite's base path from the repository name. It also handles a `<username>.github.io` repository at the root path.
 
-## Expanding the Oxlint configuration
+The team email and booking link are in `src/data/site.js`. The email is currently `test@test.com`, and the booking button opens an email draft until a real booking URL is set.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The contact form needs a Web3Forms access key. For local development, put `VITE_WEB3FORMS_KEY=...` in `.env.local`. For Pages, create a repository **Actions variable** named `VITE_WEB3FORMS_KEY`. This value is included in public client-side JavaScript, as required by a browser-only form. Without a key, the form shows an email fallback instead of claiming to send a message.
+
+Before launch, replace the test email, add a verified booking link and form key, and review the team and case-study content for accuracy.

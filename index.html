@@ -5,8 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Blade — Custom software, built secure and tested. Four specialists. One team accountable for your project." />
-    <meta name="theme-color" id="theme-color-light" content="#0B1D3A" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" id="theme-color-dark" content="#061022" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" id="theme-color-light" content="#f9f6f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" id="theme-color-dark" content="#191b1c" media="(prefers-color-scheme: dark)" />
 
     <!-- Preload critical fonts -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/fraunces-latin-600.woff2" />
@@ -26,11 +26,11 @@
           var metaLight = document.getElementById('theme-color-light');
           var metaDark = document.getElementById('theme-color-dark');
           if (theme === 'dark') {
-            metaLight.removeAttribute('media');
+            metaLight.setAttribute('media', 'not all');
             metaDark.setAttribute('media', 'all');
           } else {
             metaLight.setAttribute('media', 'all');
-            metaDark.removeAttribute('media');
+            metaDark.setAttribute('media', 'not all');
           }
         } catch (e) {
           // localStorage unavailable, default to light

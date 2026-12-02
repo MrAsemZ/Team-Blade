@@ -12,7 +12,7 @@
   padding: var(--space-20) 0 var(--space-12);
 }
 
-.case__back { margin-bottom: var(--space-4); display: inline-block; }
+.case__back { margin-bottom: var(--space-4); display: flex; width: fit-content; }
 
 .case__eyebrow { margin-bottom: var(--space-3); }
 
@@ -38,7 +38,7 @@
   font-family: var(--font-serif);
   font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
-  color: var(--color-brand);
+  color: var(--color-text-brand);
   line-height: var(--leading-tight);
 }
 
@@ -235,3 +235,7 @@
   .metric__value { font-size: var(--text-xl); }
   .case__sidebar { flex-direction: column; }
 }
+
+.case-flow { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1.5rem 2.5rem; margin: 1.5rem 0 0; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.case-flow li { flex: 1 1 10rem; padding-left: .25rem; }
+.case-flow li::marker { color: var(--color-text-brand); font-weight: 700; }
