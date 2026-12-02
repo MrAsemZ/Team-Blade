@@ -573,3 +573,25 @@
 .buyer-team span { display: block; color: var(--color-text-muted); }
 [data-theme="dark"] .btn.btn-primary { color: #10263b; background: #b9cde3; }
 [data-theme="dark"] .btn.btn-primary:hover { background: #dce6f1; }
+
+.compact-intro {padding-bottom:0}
+.compact-intro h1 {max-width:20ch}
+#examples {scroll-margin-top:5rem}
+.example-grid,.engagement-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem;margin:2rem 0}
+.example-grid article {display:flex;flex-direction:column;gap:.8rem;padding:1.25rem;border:1px solid var(--color-border);border-radius:1rem;background:var(--color-surface-2)}
+.example-grid ol,.drawer-story ol {padding:1rem 1rem 1rem 2.5rem;background:var(--color-surface);border-inline-start:3px solid var(--color-accent)}
+.example-grid a {margin-top:auto}
+.engagement-grid h3,.drawer-story h3 {font-size:var(--text-xl)}
+.buyer-team .member-avatar {display:grid;place-items:center;width:3rem;height:3rem;margin-bottom:.75rem;border-radius:50%;background:var(--color-accent-light);color:var(--color-text-accent)}
+.member-avatar img {width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.case-drawer {position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,43rem);max-width:100%;height:100dvh;max-height:100dvh;padding:0;border:0;color:var(--color-text);background:var(--color-surface);overflow-y:auto;overscroll-behavior:contain}
+.case-drawer::backdrop {background:rgb(0 0 0 / .56)}
+.case-drawer header {position:sticky;top:0;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+.case-drawer header h2 {font-size:var(--text-xl);margin:0}
+.case-drawer header button {flex:none}
+.drawer-story {padding:1.5rem;display:grid;gap:1rem}
+.drawer-story h3,.drawer-story p {margin:0}
+.drawer-story ul {padding-inline-start:1.3rem}
+.drawer-story summary {cursor:pointer;font-weight:600}
+@media(max-width:650px){.case-drawer{width:100%}.case-drawer header{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.case-drawer[open]{animation:drawer-in .22s ease-out}@keyframes drawer-in{from{transform:translateX(100%)}}}
