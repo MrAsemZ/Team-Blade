@@ -1,6 +1,34 @@
 // Blade Services — Productized, fixed-scope engagements
 // Each service has a clear outcome. No invented timelines, prices, or metrics.
 // Technical details are in a collapsible "For technical teams" section on the Services page.
+
+export const serviceCategories = [
+  {
+    id: 'all',
+    label: 'All services',
+    icon: 'grid',
+    description: 'Browse all productized services',
+  },
+  {
+    id: 'systems',
+    label: 'Business systems',
+    icon: 'layout',
+    description: 'Operational software that runs your business — orders, inventory, customers, bookings, internal tools.',
+  },
+  {
+    id: 'websites',
+    label: 'Websites',
+    icon: 'globe',
+    description: 'Marketing sites, landing pages, company websites, and online stores — fast, accessible, content-managed.',
+  },
+  {
+    id: 'engineering',
+    label: 'Payments, security & testing',
+    icon: 'shield',
+    description: 'Specialized engineering services baked into every project — payments, security reviews, quality assurance.',
+  },
+]
+
 export const services = [
   {
     // Business Systems
