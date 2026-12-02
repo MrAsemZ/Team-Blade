@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import CaseStudyDrawer from '../components/CaseStudyDrawer'
-import { projects } from '../data/projects'
+import { capabilities, projects } from '../data/projects'
 import { assetUrl } from '../utils/assetUrl'
 import { team } from '../data/team'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -8,7 +8,7 @@ import '../styles/home.css'
 
 export default function Home() {
   const { slug } = useParams()
-  usePageTitle(projects.find(project => project.slug === slug)?.title)
+  usePageTitle([...capabilities, ...projects].find(project => project.slug === slug)?.title)
   return (
     <main id="main">
       <section className="section container compact-intro"><div className="buyer-intro">
@@ -17,19 +17,18 @@ export default function Home() {
         <p>We’re four experienced software engineers. If your staff keep entering the same order in three places, or your customers need a simpler way to book and pay, we can design and build a tool around that job.</p>
         <div className="buyer-actions">
           <Link className="btn btn-primary" to="/contact">Discuss a project</Link>
-          <Link className="btn btn-outline" to="/#examples">See examples</Link>
+          <Link className="btn btn-outline" to="/#examples">Explore services</Link>
         </div>
       </div></section>
       <section id="examples" className="section container">
-        <h2>See how we approach projects</h2>
-        <div className="example-grid">{projects.slice(0,3).map(project => (
+        <h2>What we can build for you</h2>
+        <div className="example-grid">{capabilities.map(project => (
           <article key={project.slug}>
-            <p className="eyebrow">{project.kind}</p>
             <h3>{project.title}</h3><p>{project.problem}</p>
-            <ol>{project.workflow.map(step => <li key={step}>{step}</li>)}</ol>
+
             <Link id={project.slug} className="link-arrow" to={'/work/'+project.slug}
               state={{exampleCard: project.slug}}>
-              Explore example <span className="action-icon" aria-hidden="true">→</span>
+              Explore service <span className="action-icon" aria-hidden="true">→</span>
             </Link>
           </article>
         ))}</div>
