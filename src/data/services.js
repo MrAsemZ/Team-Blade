@@ -4,6 +4,7 @@
 export const services = [
   {
     // Business Systems
+    id: 'systems',
     category: 'Business systems',
     items: [
       {
@@ -90,6 +91,7 @@ export const services = [
   },
   {
     // Websites
+    id: 'websites',
     category: 'Websites',
     items: [
       {
@@ -160,7 +162,8 @@ export const services = [
   },
   {
     // Built into every project
-    category: 'Built into every project',
+    id: 'engineering',
+    category: 'Payments, security & testing',
     items: [
       {
         title: 'Payments & fintech integration',

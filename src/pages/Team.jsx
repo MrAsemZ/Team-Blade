@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom'
-import { projects } from '../data/projects'
 import { team } from '../data/team'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { assetUrl } from '../utils/assetUrl'
 import '../styles/team.css'
 
 function TeamCard({ member }) {
-  const example = projects.find(project => project.team.includes(member.name))
 
   return (
     <article className="team-card">
@@ -23,7 +21,6 @@ function TeamCard({ member }) {
         <p className="team-card__role">{member.role}</p>
         <h3 className="team-card__name">{member.name}</h3>
         <p className="team-card__line">{member.line}</p>
-        {example && <Link className="link-arrow" to={`/work/${example.slug}`}>{example.title} <span className="action-icon" aria-hidden="true">→</span></Link>}
         <details className="team-card__details">
           <summary>What {member.name} works on</summary>
           <div className="team-card__detail-content">

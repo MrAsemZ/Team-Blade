@@ -219,3 +219,14 @@
   .service-list li { grid-template-columns: 1fr; }
   .service-list__num { margin-bottom: var(--space-2); }
 }
+
+.catalogue-layout {display:grid;grid-template-columns:12rem minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.catalogue-index {position:sticky;top:5.5rem;display:grid;gap:.35rem;padding:1rem;border:1px solid var(--color-border);border-radius:.75rem;background:var(--color-surface-2)}
+.catalogue-index h2 {font-size:var(--text-lg);margin:0 0 .5rem}
+.catalogue-index a,.catalogue-back {color:var(--color-text-accent);font-weight:600}
+.catalogue-index a {padding:.55rem;border-radius:.4rem}
+.catalogue-index a:hover,.catalogue-index a[aria-current] {background:var(--color-accent-light)}
+.catalogue-back {display:inline-block;margin-top:1rem}
+.catalogue-layout [id],#custom-project {scroll-margin-top:6rem}
+.catalogue-layout .services-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+@media(max-width:800px){.catalogue-layout{grid-template-columns:1fr}.catalogue-index{position:static;display:flex;flex-wrap:wrap}.catalogue-index h2{width:100%}.catalogue-index a{border:1px solid var(--color-border)}}

@@ -19,7 +19,7 @@ const BladeMark = () => (
 
 const links = [
   { to: '/services', label: 'Services' },
-  { to: '/#examples', label: 'See examples' },
+  { to: '/#examples', label: 'What we build' },
   { to: '/team', label: 'Team' },
   { to: '/process', label: 'Process' },
   { to: '/contact', label: 'Contact' },

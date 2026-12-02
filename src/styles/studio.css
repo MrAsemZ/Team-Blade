@@ -159,3 +159,35 @@ html[data-theme] :is(a,button,summary):focus-visible {
 
 .team-introduction { max-width: 68ch; margin-block: 1.25rem 2rem; color: var(--color-text-muted); }
 .team-introduction p + p { margin-block-start: 1rem; }
+
+/* Disclosure rows use the same visible arrow in both themes. */
+main details > summary, .case-drawer details > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  list-style:none; min-height:48px; padding:.8rem 1rem; cursor:pointer;
+  background:var(--color-surface-2); color:var(--color-text); border:1px solid var(--color-border-strong);
+  border-radius:.55rem; font-weight:600;
+}
+main details > summary::-webkit-details-marker {display:none}
+main details > summary::after, main details[open] > summary::after {
+  content:''; display:block; box-sizing:border-box; flex:none; width:.68rem; height:.68rem;
+  border:solid currentColor; border-width:0 2px 2px 0; background:none; margin:0 .4rem;
+  transform:rotate(45deg);
+}
+main details[open] > summary::after {transform:rotate(225deg)}
+main details > summary:hover {border-color:var(--color-text-accent)}
+.engineering-notes summary small {display:block;color:var(--color-text-muted);font-size:.9rem;font-weight:400;margin-top:.2rem}
+.engineering-body {padding:1rem;border-inline-start:3px solid var(--color-text-accent)}
+.engineering-body dl {margin:0 0 1rem}.engineering-body dl div {padding:.55rem 0;border-bottom:1px solid var(--color-border)}
+.engineering-body dt {font-weight:700}.engineering-body dd {margin:.2rem 0;color:var(--color-text-muted)}
+.engineering-body .link-arrow {margin-top:1rem}
+.form select {appearance:auto;cursor:pointer;border:1px solid var(--color-text-muted);min-height:44px}
+
+.service-scenario {padding:1.25rem;background:var(--color-surface-2);border-inline-start:3px solid var(--color-accent);border-radius:.5rem}
+.service-scenario p {margin-top:.6rem}
+.services-grid {align-items:start}
+.included-features ul {padding-inline-start:1.25rem;margin:.75rem 0 1rem;list-style:disc}
+.included-features li + li {margin-top:.45rem}
+.service-card details.service-card__technical {padding:0;margin:1rem 0;background:var(--color-surface);border:0}
+.service-card details.service-card__technical summary {text-transform:none;letter-spacing:normal;font-size:1rem}
+.service-card details.service-card__technical ul {padding:1rem 1rem 1rem 2rem;margin:0;list-style:disc}
+.example-grid article > .link-arrow {margin-top:auto}

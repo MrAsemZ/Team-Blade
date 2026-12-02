@@ -1,117 +1,106 @@
 export const projects = [
   {
-    "slug": "fintech-ledger",
-    "title": "Matching payments to orders",
-    "type": "Payments",
-    "visualLabel": "Ledger",
-    "kind": "Illustrative example",
-    "problem": "Staff need to see which customer payments reached the bank and which still need attention.",
-    "result": "Match each payment to an order and flag any difference for review.",
-    "workflow": [
-      "Record the payment",
-      "Match the settlement",
-      "Review differences"
+    slug: 'blade-studio',
+    title: 'The Blade studio website',
+    kind: 'Our own website',
+    problem: 'Someone considering Blade needs to see our work, meet the engineers, and understand how to start a project.',
+    result: 'We built the site you’re browsing. Each project opens beside the homepage so you can explore the details and return to where you were.',
+    workflow: ['Explore a project', 'Meet the engineers', 'Send an inquiry'],
+    benefit: 'Visitors can share a direct link to a case study or reach the team from the same page.',
+    decision: 'Each case study has a hash route. Opening its link directly on GitHub Pages loads the homepage and the selected panel without a server redirect.',
+    tools: [
+      ['React', 'Builds the pages and interactive project panels.'],
+      ['React Router', 'Connects each project to its own shareable address.'],
+      ['Vite', 'Packages the site into static files for GitHub Pages.'],
     ],
-    "team": [
-      "Abdullah",
-      "A'sem"
-    ],
-    "tech": [
-      "Node.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Redis",
-      "Kubernetes",
-      "OpenTelemetry"
-    ],
-    "benefit": "Finance staff could spend their time investigating exceptions.",
-    "decision": "Use a unique payment reference so a repeated provider notification cannot count the same payment twice."
+    source: 'https://github.com/MrAsemZ/Team-Blade',
+  },
+]
+
+export const capabilities = [
+  {
+    "slug": "crm",
+    "title": "Customer & sales management (CRM)",
+    "problem": "Keep customer details, conversations, and follow-ups together so your sales team knows who to contact next.",
+    "scenario": "A salesperson adds a new lead, records what was discussed, and sets a reminder for the next call.",
+    "question": "How do leads reach your team, and what happens before a sale closes?",
+    "tools": [
+      [
+        "Permissions",
+        "Give each salesperson access to the records they need."
+      ],
+      [
+        "Activity history",
+        "Record calls, notes, and changes against each customer."
+      ]
+    ]
   },
   {
-    "slug": "health-platform",
-    "title": "Giving patients access to records",
-    "type": "Security & Architecture",
-    "visualLabel": "Patient platform",
-    "kind": "Illustrative example",
-    "problem": "Patients need access to their records while staff need a history of who viewed them.",
-    "result": "Patients sign in to view their own records. Staff can check who opened a record and when.",
-    "workflow": [
-      "Sign in",
-      "Check access",
-      "Record the visit"
-    ],
-    "team": [
-      "Omar",
-      "A'sem",
-      "Ahmad"
-    ],
-    "tech": [
-      "Go",
-      "PostgreSQL",
-      "Kafka",
-      "Terraform",
-      "OPA",
-      "Vault",
-      "Kubernetes"
-    ],
-    "benefit": "Patients could find information directly and staff could investigate access questions.",
-    "decision": "Use role-based access control and a separate audit log to keep permissions and access history distinct."
+    "slug": "restaurant-website",
+    "title": "Restaurant websites",
+    "problem": "Help guests browse your menu on their phones, find your location, and reserve a table.",
+    "scenario": "A guest checks the menu on their phone, sees which tables are available, and books a time that suits them.",
+    "question": "Do guests book tables, order for pickup, or simply need an up-to-date menu?",
+    "tools": [
+      [
+        "Content management",
+        "Let staff update dishes, prices, and opening hours."
+      ],
+      [
+        "Booking integration",
+        "Connect reservations to the system your staff already use."
+      ]
+    ]
   },
   {
-    "slug": "saas-quality",
-    "title": "Making releases more reliable",
-    "type": "Quality & Reliability",
-    "visualLabel": "Quality systems",
-    "kind": "Illustrative example",
-    "problem": "Unreliable tests make it hard to decide whether a release is ready.",
-    "result": "Check the tasks customers use, investigate failed checks, and watch for errors as the update goes live.",
-    "workflow": [
-      "Test the change",
-      "Review failing checks",
-      "Monitor the release"
-    ],
-    "team": [
-      "Ahmad",
-      "A'sem"
-    ],
-    "tech": [
-      "TypeScript",
-      "Jest",
-      "Pact",
-      "fast-check",
-      "LitmusChaos",
-      "Grafana",
-      "Unleash"
-    ],
-    "benefit": "Engineers could catch broken workflows before they reach more customers.",
-    "decision": "Contract tests can catch incompatible changes between services before a release."
+    "slug": "landing-pages",
+    "title": "Landing pages & front-end development",
+    "problem": "Turn a campaign or an existing design into a fast, accessible page with a clear next step.",
+    "scenario": "A visitor follows a campaign link, reads the offer, and sends an inquiry from the same page.",
+    "question": "Who is the page for, and what should someone do after reading it?",
+    "tools": [
+      [
+        "Responsive layouts",
+        "Adapt content and controls to phones, tablets, and desktops."
+      ],
+      [
+        "Form validation",
+        "Help visitors catch missing or incorrect details before submitting."
+      ]
+    ]
   },
   {
-    "slug": "marketplace-payments",
-    "title": "Paying marketplace sellers",
-    "type": "Payments",
-    "visualLabel": "Payouts",
-    "kind": "Illustrative example",
-    "problem": "One order can include items from several sellers. The marketplace needs to track each share and its fee.",
-    "result": "Split the order into seller shares and fees, then match each outgoing payment to its share.",
-    "workflow": [
-      "Record the payment",
-      "Calculate seller shares",
-      "Reconcile payouts"
-    ],
-    "team": [
-      "Abdullah",
-      "Ahmad"
-    ],
-    "tech": [
-      "Rust",
-      "GraphQL",
-      "React",
-      "PostgreSQL",
-      "Redis",
-      "Fly.io"
-    ],
-    "benefit": "Operators could trace a seller’s payout back to the order.",
-    "decision": "Double-entry ledger records let the team check that seller shares and fees balance against the original payment."
+    "slug": "online-stores",
+    "title": "E-commerce stores",
+    "problem": "Give customers a place to browse products, pay online, and follow their orders.",
+    "scenario": "A shopper picks a product, pays at checkout, and follows the order through delivery.",
+    "question": "What do you sell, where do you ship, and how do you handle orders today?",
+    "tools": [
+      [
+        "Payment integration",
+        "Connect checkout to your preferred payment provider."
+      ],
+      [
+        "Inventory sync",
+        "Keep stock counts aligned as orders come in."
+      ]
+    ]
+  },
+  {
+    "slug": "saas",
+    "title": "Subscription software (SaaS)",
+    "problem": "Build a product customers can sign into and use online, with accounts, subscription plans, and tools for your support team.",
+    "scenario": "A customer creates an account, invites their teammates, and manages the subscription in one place.",
+    "question": "What task will customers pay to do, and what should the first version include?",
+    "tools": [
+      [
+        "Tenant isolation",
+        "Keep each customer organization’s data separate."
+      ],
+      [
+        "Subscription billing",
+        "Handle plan changes, renewals, and payment status."
+      ]
+    ]
   }
 ]

@@ -16,6 +16,14 @@ export default function ScrollToTop() {
         return
       }
     }
+    if (location.pathname === '/services' && location.hash) {
+      const section = document.getElementById(location.hash.slice(1))
+      if (section) {
+        section.focus({ preventScroll: true })
+        section.scrollIntoView({ block: 'start' })
+        return
+      }
+    }
     if (location.hash === '#examples') document.getElementById('examples')?.scrollIntoView()
     else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location])
