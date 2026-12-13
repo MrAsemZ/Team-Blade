@@ -1,165 +1,91 @@
-import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { site } from '../data/site'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import Brand from './Brand'
+import { navigation } from '../data/site'
 
-const links = [
-  { to: '/services', label: 'Services' },
-  { to: '/team', label: 'Team' },
-  { to: '/process', label: 'Process' },
-]
+function ThemeIcon({ dark }) {
+  return (
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" aria-hidden="true">
+      {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>
+        : <path d="M20.5 15.05A8.75 8.75 0 0 1 8.95 3.5 8.75 8.75 0 1 0 20.5 15.05Z" />}
+    </svg>
+  )
+}
 
-// Blade mark SVG for logo
-const BladeMark = ({ className, 'aria-hidden': ariaHidden = 'true' }) => (
-  <svg
-    className={className}
-    aria-hidden={ariaHidden}
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    width="32"
-    height="32"
-  >
-    <rect x="2" y="2" width="12" height="12" rx="3" fill="currentColor" opacity="0.6" />
-    <rect x="34" y="2" width="12" height="12" rx="3" fill="currentColor" opacity="0.6" />
-    <rect x="2" y="34" width="12" height="12" rx="3" fill="currentColor" opacity="0.6" />
-    <rect x="34" y="34" width="12" height="12" rx="3" fill="currentColor" opacity="0.6" />
-  </svg>
-)
-
-// Hamburger / Close icons
-const MenuIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-    <line x1="3" y1="6" x2="21" y2="6" />
-    <line x1="3" y1="12" x2="21" y2="12" />
-    <line x1="3" y1="18" x2="21" y2="18" />
-  </svg>
-)
-const CloseIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-)
-
-// Theme toggle icons (sun/moon)
-const SunIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20" aria-hidden="true">
-    <circle cx="12" cy="12" r="5" />
-    <line x1="12" y1="1" x2="12" y2="3" />
-    <line x1="12" y1="21" x2="12" y2="23" />
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-    <line x1="1" y1="12" x2="3" y2="12" />
-    <line x1="21" y1="12" x2="23" y2="12" />
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-  </svg>
-)
-const MoonIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20" aria-hidden="true">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-  </svg>
-)
-
-// Navbar component
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light')
-  const close = () => setOpen(false)
+  const location = useLocation()
+  const [openKey, setOpenKey] = useState(null)
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const header = useRef(null)
+  const menuButton = useRef(null)
+  const open = openKey === location.key
+  const close = () => setOpenKey(null)
 
-  // Initialize theme from localStorage
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('blade-theme')
-      if (saved) {
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved)
-        }
-      }
-    } catch {
-      // localStorage unavailable, stay with default light
-    }
-  }, [])
+    if (!open) return
 
-  // Track scroll for shadow
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light'
-    setTheme(newTheme)
-    try {
-      localStorage.setItem('blade-theme', newTheme)
-      document.documentElement.setAttribute('data-theme', newTheme)
-      // Update theme-color meta tags
-      const metaLight = document.getElementById('theme-color-light')
-      const metaDark = document.getElementById('theme-color-dark')
-      if (metaLight && metaDark) {
-        if (newTheme === 'dark') {
-          metaLight.setAttribute('media', 'not all')
-          metaDark.setAttribute('media', 'all')
-        } else {
-          metaLight.setAttribute('media', 'all')
-          metaDark.setAttribute('media', 'not all')
-        }
-      }
-    } catch {
-      // localStorage unavailable
+    function onEscape(event) {
+      if (event.key !== 'Escape') return
+      setOpenKey(null)
+      menuButton.current?.focus()
     }
+
+    function onOutsidePress(event) {
+      if (!header.current?.contains(event.target)) setOpenKey(null)
+    }
+
+    window.addEventListener('keydown', onEscape)
+    document.addEventListener('pointerdown', onOutsidePress)
+    return () => {
+      window.removeEventListener('keydown', onEscape)
+      document.removeEventListener('pointerdown', onOutsidePress)
+    }
+  }, [open])
+
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    setDark(!dark)
+    try { localStorage.setItem('blade-theme', theme) } catch { /* The selected theme still applies. */ }
   }
 
   return (
     <>
-      <a href="#main" className="skip-link">Skip to main content</a>
-      <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="container navbar__inner">
-          <Link to="/" className="navbar__logo" onClick={close} aria-label={`${site.name} - Home`}>
-            <BladeMark />
-            {site.name}
-          </Link>
-
-          <div className="navbar__actions">
-
-
-            <button
-              className="navbar__toggle"
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-              aria-controls="navbar-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-            >
-              {open ? <CloseIcon /> : <MenuIcon />}
-            </button>
-          </div>
-
-          <nav id="navbar-menu" className={`navbar__menu ${open ? 'is-open' : ''}`} role="navigation" aria-label="Main navigation">
-            {links.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                onClick={close}
-                className={({ isActive }) => `navbar__link ${isActive ? 'active' : ''}`}
-              >
-                {label}
-              </NavLink>
-            ))}
-            <Link to="/contact" className="btn btn-primary navbar__cta" onClick={close}>
-              Discuss a project
-            </Link>
-            <button
-              className="navbar__theme-toggle appearance-switch"
-              onClick={toggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-pressed={theme === 'dark'}
-            >
-              {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-              <span className="appearance-switch__label">{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
-            </button>
+      <Link to={{ pathname: location.pathname, search: location.search, hash: '#main' }} className="skip-link"
+        onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          event.preventDefault()
+          const main = document.getElementById('main')
+          if (!main) return
+          main.tabIndex = -1
+          main.focus({ preventScroll: true })
+          main.scrollIntoView()
+        }}>
+        Skip to main content
+      </Link>
+      <header className="site-header" ref={header} onBlur={event => {
+        if (open && !event.currentTarget.contains(event.relatedTarget)) close()
+      }}>
+        <div className="container site-header__inner">
+          <Brand onClick={close} />
+          <button className="site-header__menu-button icon-button" type="button" ref={menuButton}
+            aria-controls="primary-navigation" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpenKey(open ? null : location.key)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+              <path d={open ? 'm6 6 12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+            </svg>
+          </button>
+          <nav id="primary-navigation" className="site-header__nav" aria-label="Main navigation" data-open={open}>
+            {navigation.map(link => <NavLink key={link.to} to={link.to} onClick={close}>{link.label}</NavLink>)}
+            <NavLink to="/contact" className="btn btn-primary site-header__mobile-cta" onClick={close}>Discuss a project</NavLink>
           </nav>
+          <div className="site-header__actions">
+            <button className="icon-button" type="button" onClick={toggleTheme}
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+              <ThemeIcon dark={dark} />
+            </button>
+            <NavLink to="/contact" className="btn btn-primary site-header__desktop-cta">Discuss a project</NavLink>
+          </div>
         </div>
       </header>
     </>

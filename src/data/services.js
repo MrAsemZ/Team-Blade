@@ -1,6 +1,4 @@
-// Blade Services — Productized, fixed-scope engagements
-// Each service has a clear outcome. No invented timelines, prices, or metrics.
-// Technical details are in a collapsible "For technical teams" section on the Services page.
+// Services describe typical deliverables and technical approaches. Scope is agreed during discovery.
 
 export const serviceCategories = [
   {
@@ -13,19 +11,19 @@ export const serviceCategories = [
     id: 'systems',
     label: 'Business systems',
     icon: 'layout',
-    description: 'Operational software that runs your business — orders, inventory, customers, bookings, internal tools.',
+    description: 'Bring orders, inventory, bookings, and internal work into tools built around how your team operates.',
   },
   {
     id: 'websites',
     label: 'Websites',
     icon: 'globe',
-    description: 'Marketing sites, landing pages, company websites, and online stores — fast, accessible, content-managed.',
+    description: 'Give customers an easy way to learn about your business, find what they need, and take the next step.',
   },
   {
     id: 'engineering',
     label: 'Payments, security & testing',
     icon: 'shield',
-    description: 'Specialized engineering services baked into every project — payments, security reviews, quality assurance.',
+    description: 'Connect payment providers, understand where your software is exposed, or verify the workflows your customers rely on.',
   },
 ]
 
@@ -42,7 +40,7 @@ export const services = [
           'Unified order flow from front-of-house to kitchen',
           'Real-time table status and waitlist management',
           'Update a menu item once and see the change on every screen',
-          'Daily/weekly sales reports with zero manual work',
+          'Scheduled daily and weekly sales reports',
         ],
         technical: [
           'React + TypeScript frontend, Node.js/Go backend',
@@ -72,7 +70,7 @@ export const services = [
         text: 'Inventory, invoicing, purchasing, and staff — built in phases so you only pay for what you need now.',
         outcomes: [
           'Stock levels, reorder points, and multi-location tracking',
-          'Invoice generation with tax compliance built in',
+          'Invoice generation using your configured tax rates and fields',
           'Purchase orders with approval workflows',
           'Staff scheduling, time tracking, and payroll export',
         ],
@@ -80,12 +78,12 @@ export const services = [
           'Modular monolith or service-per-domain (your choice)',
           'PostgreSQL with advisory locks for inventory consistency',
           'PDF generation (React-PDF or Puppeteer)',
-          'Role-based access control (RBAC) from day one',
+          'Role-based access control (RBAC) for staff roles',
         ],
       },
       {
         title: 'Booking & appointment systems',
-        text: 'Customers book, you confirm. Calendar sync, reminders, deposits, and no-show protection.',
+        text: 'Customers book, you confirm. Calendar sync, reminders, and deposits help you manage appointments.',
         outcomes: [
           'Real-time availability with timezone handling',
           'Automated email/SMS reminders and confirmations',
@@ -128,21 +126,21 @@ export const services = [
         outcomes: [
           'Design tokens (color, type, spacing) in code',
           'Storybook-documented component library',
-          'WCAG 2.1 AA compliance out of the box',
-          'Core Web Vitals in the green',
+          'Accessibility review using WCAG 2.2 Level AA criteria',
+          'Launch performance benchmarks and a plan to measure Core Web Vitals',
         ],
         technical: [
           'React/Vue/Svelte + TypeScript + Tailwind/CSS Modules',
           'Storybook with Chromatic for visual regression',
           'axe-core in CI for accessibility',
-          'Lighthouse CI budgets enforced',
+          'Performance budgets tracked in Lighthouse CI',
         ],
       },
       {
         title: 'Landing pages',
         text: 'Give visitors one clear place to sign up, ask a question, or buy when you launch a campaign.',
         outcomes: [
-          'Sub-100ms TTFB on global CDN',
+          'CDN deployment with measured page response times',
           'A/B test ready with feature flags',
           'Form-to-CRM/webhook integration',
           'Analytics events wired and documented',
@@ -165,7 +163,7 @@ export const services = [
         ],
         technical: [
           'Astro/Next.js + headless CMS (Sanity, Contentful, Strapi)',
-          'ISR/SSG for near-instant page loads',
+          'Pre-rendered pages for faster delivery',
           'Image optimization pipeline (Sharp/Cloudinary)',
           'Structured data (JSON-LD) for rich results',
         ],
@@ -182,14 +180,14 @@ export const services = [
         technical: [
           'Medusa/Shopify Headless/Custom + Stripe/Payment provider',
           'Idempotent order creation and webhook handling',
-          'Tax calculation (TaxJar/Vertex) and compliance',
+          'Tax calculation integration using TaxJar or Vertex',
           'Inventory reservation on checkout start',
         ],
       },
     ],
   },
   {
-    // Built into every project
+    // Specialized engineering services
     id: 'engineering',
     category: 'Payments, security & testing',
     items: [
@@ -200,12 +198,12 @@ export const services = [
           'Multi-processor routing (Stripe, Adyen, Braintree, bank rails)',
           'Double-entry ledger with audit trail',
           'Automated reconciliation and settlement reporting',
-          'PCI-DSS SAQ-A or Level 1 readiness',
+          'Payment data flow documentation to support PCI DSS scoping',
         ],
         technical: [
           'Node.js/Go/TypeScript payment service',
           'PostgreSQL advisory locks for ledger consistency',
-          'Idempotency keys on every mutation',
+          'Idempotency keys for retryable payment operations',
           'Contract tests for each processor adapter',
         ],
       },
@@ -213,13 +211,13 @@ export const services = [
         title: 'Security review',
         text: 'We review your code, test how your software handles risks, and explain which fixes matter first.',
         outcomes: [
-          'STRIDE threat model per service boundary',
-          'Authenticated penetration test (not just SAST)',
+          'Threat model for the service boundaries in scope',
+          'Manual checks for signed-in workflows and access rules',
           'SAST/DAST/SCA embedded in CI/CD',
           'Remediation roadmap with severity-weighted priorities',
         ],
         technical: [
-          'OWASP ASVS Level 2/3 baseline',
+          'Security checks mapped to applicable OWASP ASVS requirements',
           'Semgrep/CodeQL rules tuned to your stack',
           'Burp Suite / custom scripts for authz testing',
           'Secrets scanning (TruffleHog/GitLeaks) in pipeline',
@@ -229,7 +227,7 @@ export const services = [
         title: 'Testing & quality assurance',
         text: 'We check that important tasks still work after a change, including when another service goes offline.',
         outcomes: [
-          'Consumer-driven contract tests (Pact) for every API',
+          'Consumer-driven contract tests (Pact) for agreed API boundaries',
           'Property-based tests for business-critical logic',
           'Chaos experiments for dependency failures',
           'SLOs with error budgets and burn-rate alerting',

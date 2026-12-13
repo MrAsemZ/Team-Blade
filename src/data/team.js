@@ -14,7 +14,7 @@ export const team = [
       "Connecting an older system to a new one",
       "Keeping hosting costs manageable"
     ],
-    photo: null,
+    photo: 'team/asem.jpg',
     initials: "A'S",
     color: 'color-navy-100',
   },
@@ -31,7 +31,7 @@ export const team = [
       "Handling a failed or repeated payment",
       "Finding a difference in a payout report"
     ],
-    photo: null,
+    photo: 'team/abdullah.jpg',
     initials: 'AB',
     color: 'color-amber-50',
   },
@@ -48,7 +48,7 @@ export const team = [
       "Giving staff the right level of access",
       "Keeping a record of who accessed sensitive data"
     ],
-    photo: null,
+    photo: 'team/omar.jpg',
     initials: 'OM',
     color: 'color-emerald-50',
   },
@@ -65,7 +65,7 @@ export const team = [
       "Catching a bug before an update goes live",
       "Knowing when customers are running into errors"
     ],
-    photo: null,
+    photo: 'team/ahmad.jpg',
     initials: 'AH',
     color: 'color-teal-50',
   },

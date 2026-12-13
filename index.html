@@ -2,41 +2,24 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Blade — Custom software, built secure and tested. Four specialists. One team accountable for your project." />
-    <meta name="theme-color" id="theme-color-light" content="#f9f6f0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" id="theme-color-dark" content="#191b1c" media="(prefers-color-scheme: dark)" />
-
-    <!-- Preload critical fonts -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/fraunces-latin-600.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/dm-sans-latin-500.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/jetbrains-mono-latin-400.woff2" />
-
-    <title>Blade — Custom software, built secure and tested.</title>
-
-    <!-- Theme initialization - runs before paint to prevent flash -->
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="%BASE_URL%fonts/dm-sans-latin-600.woff2" />
+    <meta name="description" content="Blade is an independent software engineering studio. We build business systems, websites, stores, and integrations, and help teams keep them running." />
+    <meta name="theme-color" content="#071626" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Blade | Independent Software Studio" />
+    <meta property="og:description" content="Custom software for the work your business relies on." />
+    <title>Blade | Independent Software Studio</title>
     <script>
-      (function() {
+      (() => {
+        let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         try {
-          var saved = localStorage.getItem('blade-theme');
-          var theme = saved || 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-          // Update theme-color meta for current theme
-          var metaLight = document.getElementById('theme-color-light');
-          var metaDark = document.getElementById('theme-color-dark');
-          if (theme === 'dark') {
-            metaLight.setAttribute('media', 'not all');
-            metaDark.setAttribute('media', 'all');
-          } else {
-            metaLight.setAttribute('media', 'all');
-            metaDark.setAttribute('media', 'not all');
-          }
-        } catch (e) {
-          // localStorage unavailable, default to light
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      })();
+          const saved = localStorage.getItem('blade-theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch { /* Use the system preference when storage is unavailable. */ }
+        document.documentElement.dataset.theme = theme
+      })()
     </script>
   </head>
   <body>

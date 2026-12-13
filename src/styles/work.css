@@ -1,0 +1,96 @@
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+.work-card { min-width: 0; }
+.work-card__link { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); text-decoration: none; }
+.work-card__link:hover { border-color: var(--accent); }
+.work-card__copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(1rem, 2.7vw, 1.75rem); }
+.work-card__copy :is(h2, h3) { margin-block: 0.5rem; font-size: clamp(1.45rem, 2.5vw, 2rem); }
+.work-card__copy p:not(.eyebrow) { margin-bottom: 0.9rem; color: var(--muted); font-size: 1rem; }
+.work-card__action { margin-top: auto; font-size: 0.9375rem; color: var(--accent); font-weight: 600; }
+.work-card__link:hover .work-card__action { text-decoration: underline; }
+
+.work-art {
+  --art-background: #102b46;
+  --art-panel: #dbeeff;
+  --art-line: #91b7d6;
+  --art-accent: #58acde;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.93;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, #a4d9ff35 1px, transparent 1px) 0 0 / 14px 14px,
+    radial-gradient(ellipse at 48% 78%, color-mix(in srgb, var(--art-accent) 38%, var(--art-background)), var(--art-background) 76%);
+}
+
+.work-art__canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  grid-template-rows: 16% 1fr;
+  width: 76%;
+  aspect-ratio: 1.85;
+  overflow: hidden;
+  border: 1px solid var(--art-line);
+  border-radius: 0.55rem;
+  background: var(--art-panel);
+  box-shadow: 0 1.1rem 2rem #02102162;
+  transform: rotate(-6deg) translateY(12%);
+  transition: transform 260ms ease;
+}
+
+.work-card__link:hover .work-art__canvas { transform: rotate(-3deg) translateY(7%); }
+.work-art__toolbar { display: flex; align-items: center; padding-inline: 4%; gap: 1.7%; grid-column: 1 / -1; border-bottom: 1px solid var(--art-line); }
+.work-art__toolbar i { width: 2.1%; aspect-ratio: 1; border-radius: 50%; background: var(--art-line); }
+.work-art__toolbar i:first-child { background: var(--art-accent); }
+.work-art__side { display: grid; align-content: start; gap: 9%; padding: 18% 14%; border-inline-end: 1px solid var(--art-line); }
+.work-art__side i { height: 0.27rem; border-radius: 100px; background: var(--art-line); }
+.work-art__side i:nth-child(2) { background: var(--art-accent); }
+.work-art__side i:last-child { width: 60%; }
+.work-art__area { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 8%; padding: 7%; }
+.work-art__area i { display: block; min-width: 0; border: 1px solid var(--art-line); border-radius: 0.27rem; background: color-mix(in srgb, var(--art-accent) 22%, var(--art-panel)); }
+.work-art__area i:nth-child(3n + 1) { background: linear-gradient(-28deg, var(--art-accent) 35%, transparent 36%); }
+
+.work-art--online-stores { --art-background: #241e48; --art-panel: #f0eaff; --art-line: #b9aedb; --art-accent: #a88af0; }
+.work-art--online-stores .work-art__area i { background: radial-gradient(circle at 50% 54%, var(--art-accent) 25%, transparent 27%); }
+.work-art--online-stores .work-art__area i:nth-child(2n) { background: linear-gradient(55deg, var(--art-accent), transparent 65%); }
+.work-art--saas { --art-background: #103348; --art-panel: #d9f1f8; --art-line: #9cc4d2; --art-accent: #5dcde6; }
+.work-art--saas .work-art__area i:nth-child(2) { grid-column: span 2; background: repeating-linear-gradient(115deg, transparent 0 12%, var(--art-accent) 13% 15%, transparent 16% 26%); }
+.work-art--saas .work-art__area i:nth-child(4) { grid-column: span 2; }
+.work-art--saas .work-art__area i:nth-child(n+5) { display: none; }
+.work-art--restaurant-website { --art-background: #20324b; --art-panel: #e9eef8; --art-line: #a1b3d0; --art-accent: #7c98cf; }
+.work-art--landing-pages { --art-background: #16244a; --art-panel: #e7edff; --art-line: #a8b4e0; --art-accent: #809df1; }
+.work-art--blade-studio { --art-background: var(--night); --art-panel: #dcedff; --art-line: #99b9d4; --art-accent: var(--signal); }
+.work-art--blade-studio .work-art__area i:first-child { grid-column: span 2; background: linear-gradient(140deg, var(--night) 43%, var(--art-accent) 44% 55%, var(--night) 56%); }
+.work-art--blade-studio .work-art__area i:nth-child(n+6) { display: none; }
+
+.work-index__intro { padding-block: clamp(2.75rem, 5.7vw, 5.6rem); }
+.work-index__lead { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); align-items: center; gap: clamp(1.5rem, 6vw, 6rem); }
+.work-index__copy h1 { font-size: clamp(2.75rem, 6.6vw, 6.3rem); }
+.work-index__examples { border-block-end: 1px solid var(--line); background: var(--surface); }
+
+.work-detail__intro { padding-top: clamp(1.5rem, 5vw, 4.5rem); }
+.work-detail__back { margin-bottom: clamp(1.5rem, 3vw, 2.85rem); }
+.work-detail__lead { display: grid; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); }
+.work-detail__lead h1 { font-size: clamp(2.75rem, 5.75vw, 6rem); overflow-wrap: anywhere; }
+.work-detail__lead .work-art { border-radius: var(--radius); aspect-ratio: 1.45; }
+.work-detail__content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr); align-items: start; gap: clamp(2rem, 10vw, 10rem); }
+.work-detail__story { display: grid; gap: 2.6rem; }
+.work-detail__content h2 { font-size: clamp(1.75rem, 3vw, 3rem); }
+.work-detail__content p, .work-detail__story dl { margin-top: 0.7rem; color: var(--muted); }
+.work-detail__story dl > div { padding-block: 0.75rem; border-top: 1px solid var(--line); }
+.work-detail__story dt { color: var(--ink); font-weight: 600; }
+.work-detail__story dd { margin: 0; }
+.work-detail__inquiry { padding: clamp(1.2rem, 3.4vw, 2.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.work-detail__inquiry .btn { margin-top: 1.25rem; }
+
+@media (max-width: 50rem) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 42rem) {
+  .work-index__lead, .work-detail__lead, .work-detail__content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 34rem) {
+  .work-grid { grid-template-columns: 1fr; }
+}
