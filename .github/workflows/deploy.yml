@@ -42,7 +42,7 @@ jobs:
         run: npm run build
         env:
           VITE_WEB3FORMS_CONTACT_KEY: 58d2a18d-ce01-43d5-a210-f26a03c06414
-          VITE_BOOKING_URL: ${{ vars.VITE_BOOKING_URL }}
+          VITE_BOOKING_URL: https://calendar.app.google/c8ujTBK4fPYmrwhF7
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
