@@ -11,7 +11,7 @@ import '../styles/contact.css'
 const budgetOptions = ['Under $5,000', '$5,000–$15,000', '$15,000–$50,000', '$50,000+', 'Still deciding']
 const timelineOptions = ['As soon as possible', 'In 1–3 months', 'In 3–6 months', 'Flexible']
 const contactEmail = site.email?.trim()
-const hasEmail = Boolean(contactEmail && contactEmail.toLowerCase() !== 'test@test.com')
+const hasEmail = Boolean(contactEmail)
 const hasDelivery = Boolean(site.web3formsKey || hasEmail)
 const primaryAction = site.web3formsKey ? 'Send inquiry' : hasEmail ? 'Open email draft' : 'Download brief'
 const allServices = services.flatMap(({ category, items }) => [category, ...items.map(({ title }) => title)])
@@ -33,7 +33,6 @@ function formatBrief(data) {
     .filter(([key]) => data[key])
     .map(([key, label]) => `${label}: ${data[key]}`)
 
-  if (data.nda_first) fields.push('I would like an NDA before sharing details.')
   if (data.message) fields.push(`\nProject overview\n${data.message}`)
   return ['Blade project brief', '', ...fields].join('\n')
 }
@@ -62,7 +61,6 @@ function OptionalSelect({ name, label, options, defaultValue = '' }) {
 }
 
 function ContactIntake({ service, engagement, example }) {
-  const [ndaFirst, setNdaFirst] = useState(false)
   const [status, setStatus] = useState('idle')
   const confirmation = useRef(null)
   const sending = status === 'sending'
@@ -81,8 +79,8 @@ function ContactIntake({ service, engagement, example }) {
     if (data.botcheck) return
 
     const overview = form.elements.namedItem('message')
-    if (!data.message && !ndaFirst) {
-      overview.setCustomValidity('Add a short project overview or request an NDA first.')
+    if (!data.message) {
+      overview.setCustomValidity('Add a short project overview.')
       overview.reportValidity()
       return
     }
@@ -126,7 +124,6 @@ function ContactIntake({ service, engagement, example }) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           ...data,
-          nda_first: ndaFirst ? 'Yes' : 'No',
           access_key: site.web3formsKey,
           subject: `New project inquiry from ${data.name.replace(/[\r\n]/g, ' ')}`,
           from_name: 'Blade website',
@@ -201,28 +198,15 @@ function ContactIntake({ service, engagement, example }) {
 
         <div className="contact-form__project">
           <label className="contact-field">
-            <span>Project overview {ndaFirst && <span className="contact-field__optional">(optional)</span>}</span>
+            <span>Project overview</span>
             <textarea
               name="message"
               rows={4}
               maxLength={5000}
-              required={!ndaFirst}
+              required
               placeholder={example?.question || 'For example, we track orders in spreadsheets and want our team to see them in one place.'}
               onInput={event => event.target.setCustomValidity('')}
             />
-          </label>
-
-          <label className="contact-form__check">
-            <input
-              type="checkbox"
-              name="nda_first"
-              checked={ndaFirst}
-              onChange={event => {
-                event.target.form.elements.namedItem('message').setCustomValidity('')
-                setNdaFirst(event.target.checked)
-              }}
-            />
-            <span>I’d like an NDA before sharing details</span>
           </label>
         </div>
 

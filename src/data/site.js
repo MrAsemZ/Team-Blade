@@ -1,7 +1,7 @@
 export const site = {
   name: 'Blade',
-  email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || '',
-  web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY?.trim() || '',
+  email: 'alzaghal.asem@gmail.com',
+  web3formsKey: import.meta.env.VITE_WEB3FORMS_CONTACT_KEY?.trim() || '',
   bookingLink: import.meta.env.VITE_BOOKING_URL?.trim() || '',
 }
 
